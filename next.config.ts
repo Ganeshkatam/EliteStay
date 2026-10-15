@@ -33,7 +33,6 @@ const allowedOrigins = Array.from(
     '127.0.0.1:3002',
     '*.localhost',
     'elite-stay-one.vercel.app',
-    '*.vercel.app',
     ...envHosts,
   ])
 );
