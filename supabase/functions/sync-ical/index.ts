@@ -157,9 +157,54 @@ async function fetchWithSsrfGuard(url: URL): Promise<string> {
   }
 }
 
+function timingSafeEqual(a: string, b: string): boolean {
+  if (!a || !b) return false;
+  const enc = new TextEncoder();
+  const bufA = enc.encode(a);
+  const bufB = enc.encode(b);
+  if (bufA.byteLength !== bufB.byteLength) return false;
+  let diff = 0;
+  for (let i = 0; i < bufA.byteLength; i++) {
+    diff |= bufA[i] ^ bufB[i];
+  }
+  return diff === 0;
+}
+
 serve(async (req: Request) => {
   if (req.method !== 'POST') {
     return new Response('Method not allowed', { status: 405 });
+  }
+
+  // Authorization check: Require CRON_SECRET
+  const cronSecret = Deno.env.get('CRON_SECRET');
+  if (!cronSecret) {
+    return new Response(
+      JSON.stringify({
+        error:
+          'Service Unavailable: CRON_SECRET is not configured on this function',
+      }),
+      {
+        headers: { 'Content-Type': 'application/json' },
+        status: 503,
+      }
+    );
+  }
+
+  const authHeader = req.headers.get('authorization') ?? '';
+  const bearerToken = authHeader.startsWith('Bearer ')
+    ? authHeader.substring(7)
+    : '';
+  const customSecret = req.headers.get('x-cron-secret') ?? '';
+
+  const isAuthorized =
+    timingSafeEqual(bearerToken, cronSecret) ||
+    timingSafeEqual(customSecret, cronSecret);
+
+  if (!isAuthorized) {
+    return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+      headers: { 'Content-Type': 'application/json' },
+      status: 401,
+    });
   }
 
   const supabase = createClient(supabaseUrl, supabaseKey);
@@ -243,17 +288,28 @@ serve(async (req: Request) => {
         }
 
         // Cleanup events that disappeared from feed
-        if (activeUids.length > 0) {
+        const { data: existingEvents, error: existingEventsErr } =
           await supabase
             .from('external_calendar_events')
-            .delete()
-            .eq('feed_id', feed.id)
-            .not('external_uid', 'in', `(${activeUids.join(',')})`);
-        } else {
-          await supabase
-            .from('external_calendar_events')
-            .delete()
+            .select('id, external_uid')
             .eq('feed_id', feed.id);
+
+        if (existingEventsErr) throw existingEventsErr;
+
+        if (existingEvents && existingEvents.length > 0) {
+          const activeSet = new Set(activeUids);
+          const toDeleteIds = existingEvents
+            .filter((e) => !activeSet.has(e.external_uid))
+            .map((e) => e.id);
+
+          if (toDeleteIds.length > 0) {
+            const { error: deleteError } = await supabase
+              .from('external_calendar_events')
+              .delete()
+              .in('id', toDeleteIds);
+
+            if (deleteError) throw deleteError;
+          }
         }
 
         // Reconcile availability for this listing
