@@ -4,10 +4,13 @@ import {
   businessEvents,
   exceptionFingerprints,
 } from '@/lib/observability';
+import { requireAdmin } from '@/features/auth/server/auth-helpers';
 
 export const dynamic = 'force-dynamic';
 
 export default async function ObservabilityPage() {
+  await requireAdmin();
+
   // Fetch real-time operational data directly from our in-memory repositories
   const recentTraces = memoryTraceRepository.query({ limit: 100 });
   const events = businessEvents.getRecentEvents(100);

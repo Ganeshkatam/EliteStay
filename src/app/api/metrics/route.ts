@@ -14,14 +14,29 @@ import {
 } from '@/lib/observability';
 import { getProvider } from '@/lib/redis/client';
 import { isCircuitClosed } from '@/lib/redis/circuit-breaker';
+import { timingSafeEqualString } from '@/lib/security/timing-safe';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
-  // Authorization check: Require valid Bearer token in production or configured secret
-  const authHeader = request.headers.get('authorization') || '';
-  const token = authHeader.startsWith('Bearer ') ? authHeader.substring(7) : '';
-  const expectedSecret = process.env.METRICS_SECRET || process.env.CRON_SECRET;
+  const expectedSecret = process.env.METRICS_SECRET;
+  if (!expectedSecret) {
+    return NextResponse.json(
+      {
+        error: 'Service Unavailable',
+        message: 'Metrics collection is not configured.',
+      },
+      { status: 503 }
+    );
+  }
 
-  if (expectedSecret && token !== expectedSecret) {
+  const authHeader = request.headers.get('authorization') || '';
+  const xSecret = request.headers.get('x-metrics-secret') || '';
+  const token = authHeader.startsWith('Bearer ')
+    ? authHeader.substring(7)
+    : xSecret;
+
+  if (!timingSafeEqualString(token, expectedSecret)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 

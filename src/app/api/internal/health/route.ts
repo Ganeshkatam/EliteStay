@@ -9,10 +9,33 @@ import {
   errorCounter,
   getMemoryConsumptionMB,
 } from '@/lib/observability';
+import { checkAdmin } from '@/features/auth/server/auth-helpers';
+import { timingSafeEqualString } from '@/lib/security/timing-safe';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(request: Request) {
+  const authHeader = request.headers.get('authorization') || '';
+  const xSecret = request.headers.get('x-metrics-secret') || '';
+  const token = authHeader.startsWith('Bearer ')
+    ? authHeader.substring(7)
+    : xSecret;
+  const metricsSecret = process.env.METRICS_SECRET;
+
+  const isAuthorizedBySecret =
+    Boolean(metricsSecret) && timingSafeEqualString(token, metricsSecret);
+
+  let isAuthorized = isAuthorizedBySecret;
+  if (!isAuthorized) {
+    const adminCheck = await checkAdmin();
+    if (adminCheck.authorized) {
+      isAuthorized = true;
+    }
+  }
+
+  if (!isAuthorized) {
+    return NextResponse.json({ status: 'ok' }, { status: 200 });
+  }
   const hits = cacheHitCounter.get();
   const misses = cacheMissCounter.get();
   const totalCache = hits + misses;
@@ -24,7 +47,7 @@ export async function GET() {
   memoryGauge.set(currentMemory);
 
   const healthPayload = {
-    status: 'healthy',
+    status: 'ok',
     uptimeSeconds: Math.floor(process.uptime()),
     memoryMB: currentMemory,
     activeRequests: activeRequestsGauge.get(),

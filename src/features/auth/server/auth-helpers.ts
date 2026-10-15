@@ -62,3 +62,20 @@ export async function requireAdmin(
 
   return data;
 }
+
+export type AdminAuthResult =
+  | { authorized: true; user: User; profile: Profile }
+  | { authorized: false; status: 401 | 403; error: string };
+
+export async function checkAdmin(): Promise<AdminAuthResult> {
+  const data = await getCurrentProfile();
+  if (!data || !data.user) {
+    return { authorized: false, status: 401, error: 'Unauthorized' };
+  }
+
+  if (data.profile.role !== 'admin') {
+    return { authorized: false, status: 403, error: 'Forbidden' };
+  }
+
+  return { authorized: true, user: data.user, profile: data.profile };
+}

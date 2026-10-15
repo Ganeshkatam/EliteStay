@@ -10,8 +10,16 @@ import {
   CIRCUIT_FAILURE_THRESHOLD,
   CIRCUIT_COOLDOWN_MS,
 } from '@/lib/redis/config';
+import { checkAdmin } from '@/features/auth/server/auth-helpers';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
+  const auth = await checkAdmin();
+  if (!auth.authorized) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
+  }
+
   const health = await isHealthy();
 
   return NextResponse.json({
