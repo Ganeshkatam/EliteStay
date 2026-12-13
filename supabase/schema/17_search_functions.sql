@@ -109,9 +109,10 @@ BEGIN
         FROM public.listings l
         JOIN public.accommodation_types act ON act.id = l.accommodation_type_id
         JOIN public.listing_prices lpr ON lpr.listing_id = l.id
+        LEFT JOIN public.cities c ON c.id = l.city_id
         WHERE l.public_id = p_public_id
         AND (
-            l.status = 'published' 
+            (l.status = 'published' AND COALESCE(c.is_active, false) = true)
             OR public.is_listing_owner(l.id) 
             OR public.is_admin()
         )
@@ -207,9 +208,11 @@ BEGIN
   FROM public.listings l
   JOIN public.accommodation_types at ON at.id = l.accommodation_type_id
   JOIN public.listing_prices lp ON lp.listing_id = l.id
+  JOIN public.cities c ON c.id = l.city_id
   WHERE
-    -- Only published listings
+    -- Only published listings in active cities
     l.status = 'published'
+    AND c.is_active = true
 
     -- Location text filters
     AND (p_city IS NULL OR l.city ILIKE p_city)
