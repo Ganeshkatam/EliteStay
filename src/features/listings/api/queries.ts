@@ -200,9 +200,13 @@ export async function getListingDetail(
       maximumDuration: raw.pricing.maximum_duration,
     },
     availability: {
-      availableFrom: raw.availability.available_from,
-      availableUnits: raw.availability.available_units,
-      status: raw.availability.status,
+      availableFrom:
+        raw.availability?.available_from ||
+        raw.availability?.start_date ||
+        raw.available_from ||
+        null,
+      availableUnits: raw.availability?.available_units ?? 1,
+      status: raw.availability?.status || 'available',
     },
     images: (raw.images || []).map((img: any) => ({
       url: resolveImageUrl(img.image_url) || '',
