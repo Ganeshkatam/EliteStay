@@ -11,14 +11,10 @@ import {
 } from '@/lib/security/origins';
 
 describe('Internal Origins Configuration & Security', () => {
-  it('includes grkone and core hosts without any tomesphere references', () => {
-    expect(ALLOWED_ORIGIN_HOSTS).toContain('grkone');
-    expect(ALLOWED_ORIGIN_HOSTS).toContain('grkone.com');
+  it('includes grkone and vercel wildcard hosts without any tomesphere references', () => {
     expect(ALLOWED_ORIGIN_HOSTS).toContain('*.grkone.com');
-    expect(ALLOWED_ORIGIN_HOSTS).toContain('grkone.in');
     expect(ALLOWED_ORIGIN_HOSTS).toContain('*.grkone.in');
-    expect(ALLOWED_ORIGIN_HOSTS).toContain('grkone.vercel.app');
-    expect(ALLOWED_ORIGIN_HOSTS).toContain('*.grkone.vercel.app');
+    expect(ALLOWED_ORIGIN_HOSTS).toContain('*.vercel.app');
     expect(ALLOWED_ORIGIN_HOSTS).toContain('elite-stay-one.vercel.app');
 
     const hasTomesphere = ALLOWED_ORIGIN_HOSTS.some((h) =>
@@ -52,11 +48,9 @@ describe('Internal Origins Configuration & Security', () => {
   });
 
   it('validates allowed HTTPS and local HTTP origins and rejects untrusted origins', () => {
-    expect(isOriginAllowed('https://grkone.com')).toBe(true);
     expect(isOriginAllowed('https://app.grkone.com')).toBe(true);
-    expect(isOriginAllowed('https://grkone.in')).toBe(true);
+    expect(isOriginAllowed('https://elitestay.grkone.in')).toBe(true);
     expect(isOriginAllowed('https://grkone.vercel.app')).toBe(true);
-    expect(isOriginAllowed('https://preview.grkone.vercel.app')).toBe(true);
     expect(isOriginAllowed('https://elite-stay-one.vercel.app')).toBe(true);
     expect(isOriginAllowed('http://localhost:3000')).toBe(true);
     expect(isOriginAllowed('http://127.0.0.1:3001')).toBe(true);
@@ -72,8 +66,9 @@ describe('Internal Origins Configuration & Security', () => {
   });
 
   it('validates hosts directly', () => {
-    expect(isHostAllowed('grkone.com')).toBe(true);
+    expect(isHostAllowed('app.grkone.com')).toBe(true);
     expect(isHostAllowed('api.grkone.in')).toBe(true);
+    expect(isHostAllowed('grkone.vercel.app')).toBe(true);
     expect(isHostAllowed('tomesphere.com')).toBe(false);
   });
 

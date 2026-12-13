@@ -21,15 +21,9 @@ export const LOCAL_DEV_ORIGIN_HOSTS = [
 
 export const PRODUCTION_ORIGIN_HOSTS = [
   'elite-stay-one.vercel.app',
-  'grkone',
-  'grkone.com',
   '*.grkone.com',
-  'grkone.in',
   '*.grkone.in',
-  'grkone.vercel.app',
-  '*.grkone.vercel.app',
-  'grkone.localhost',
-  '*.grkone.localhost',
+  '*.vercel.app',
 ] as const;
 
 export const ALLOWED_ORIGIN_HOSTS: readonly string[] = Array.from(
