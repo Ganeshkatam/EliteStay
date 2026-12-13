@@ -19,6 +19,7 @@ import { Container } from '@/components/layout/Container';
 import { cn } from '@/lib/utils';
 
 const AUTO_SCROLL_INTERVAL_MS = 5000;
+const ACTIVE_PROMO_KEY = 'elitestay:active_promo';
 
 interface OfferItem {
   badge: string;
@@ -42,8 +43,8 @@ const RESIDENT_OFFERS: readonly OfferItem[] = [
     subtitle:
       'Move into verified designer co-living suites without heavy upfront deposits.',
     highlight: 'Save up to ₹30,000',
-    ctaLabel: 'Explore Zero-Deposit Stays',
-    href: '/s?accommodation_type_name=Co-living',
+    ctaLabel: 'Explore Co-Living Stays',
+    href: '/s?accommodationType=coliving',
     accentGlow: 'bg-indigo-500/20',
     accentBadge: 'border-indigo-400/30 bg-indigo-500/15 text-indigo-200',
     highlightBadge: 'border-amber-400/30 bg-amber-400/10 text-amber-200',
@@ -57,7 +58,7 @@ const RESIDENT_OFFERS: readonly OfferItem[] = [
     highlight: 'Code: CAMPUS10',
     promoCode: 'CAMPUS10',
     ctaLabel: 'Browse Student Hostels',
-    href: '/s?accommodation_type_name=Hostel',
+    href: '/s?accommodationType=hostel&promo=CAMPUS10',
     accentGlow: 'bg-emerald-500/20',
     accentBadge: 'border-emerald-400/30 bg-emerald-500/15 text-emerald-200',
     highlightBadge: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-200',
@@ -69,13 +70,31 @@ const RESIDENT_OFFERS: readonly OfferItem[] = [
     subtitle:
       'Guaranteed zero mid-lease rent hikes and priority support on 6+ month stays.',
     highlight: '0% Brokerage',
-    ctaLabel: 'Find Long-Term Homes',
-    href: '/s',
+    ctaLabel: 'Explore Best-Value Stays',
+    href: '/s?sort=price_asc',
     accentGlow: 'bg-amber-500/15',
     accentBadge: 'border-amber-400/30 bg-amber-500/15 text-amber-200',
     highlightBadge: 'border-white/20 bg-white/10 text-slate-100',
   },
 ];
+
+function copyTextFallback(text: string): boolean {
+  if (typeof document === 'undefined') return false;
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  try {
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    document.body.removeChild(textarea);
+  }
+}
 
 export function HomeOffersSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -107,15 +126,36 @@ export function HomeOffersSection() {
     return () => clearInterval(timer);
   }, [isAutoScrolling, goToNext]);
 
-  const handleCopyCode = async (code: string) => {
+  const persistPromo = (code?: string) => {
+    if (!code || typeof window === 'undefined') return;
     try {
-      await navigator.clipboard.writeText(code);
+      window.sessionStorage.setItem(ACTIVE_PROMO_KEY, code);
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const handleCopyCode = async (code: string) => {
+    persistPromo(code);
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(code);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied) {
+      copied = copyTextFallback(code);
+    }
+
+    if (copied) {
       setCopiedCode(code);
       setTimeout(() => {
         setCopiedCode((curr) => (curr === code ? null : curr));
       }, 2000);
-    } catch {
-      // Clipboard unavailable
     }
   };
 
@@ -142,8 +182,6 @@ export function HomeOffersSection() {
       <div
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        onFocusCapture={() => setIsHovered(true)}
-        onBlurCapture={() => setIsHovered(false)}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         className="relative overflow-hidden rounded-2xl border border-slate-800/90 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white shadow-xl ring-1 ring-white/10"
@@ -235,6 +273,7 @@ export function HomeOffersSection() {
 
                       <Link
                         href={offer.href}
+                        onClick={() => persistPromo(offer.promoCode)}
                         className="group inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-slate-950 shadow-lg shadow-black/20 transition-all hover:bg-amber-50 active:scale-95"
                       >
                         <span>{offer.ctaLabel}</span>
