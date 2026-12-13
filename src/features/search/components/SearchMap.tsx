@@ -18,7 +18,7 @@ if (
   typeof window !== 'undefined' &&
   typeof maplibregl.setWorkerUrl === 'function'
 ) {
-  maplibregl.setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
+  maplibregl.setWorkerUrl('/maplibre/maplibre-gl-worker.mjs?v=6.14.0');
 }
 
 interface MapMoveEvent {

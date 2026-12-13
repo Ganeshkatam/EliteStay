@@ -42,7 +42,7 @@ export function LocationMap({ latitude, longitude, city }: LocationMapProps) {
     // Dynamically import MapLibre to avoid heavy bundle upfront
     import('maplibre-gl').then((maplibregl) => {
       if (typeof maplibregl.setWorkerUrl === 'function') {
-        maplibregl.setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
+        maplibregl.setWorkerUrl('/maplibre/maplibre-gl-worker.mjs?v=6.14.0');
       }
       map = new maplibregl.Map({
         container: mapContainer.current!,

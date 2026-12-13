@@ -38,13 +38,13 @@ export function useMapSearch() {
   const router = useRouter();
   const pathname = usePathname();
 
-  // Initialize preference state from localStorage if available, otherwise fallback to true
+  // Initialize preference state from localStorage if available, otherwise default to false
   const [searchAsMapMoves, setSearchAsMapMoves] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       const persisted = window.localStorage.getItem(STORAGE_KEY);
-      return persisted !== null ? persisted === 'true' : true;
+      return persisted !== null ? persisted === 'true' : false;
     }
-    return true;
+    return false;
   });
 
   const [viewportChanged, setViewportChanged] = useState(false);
