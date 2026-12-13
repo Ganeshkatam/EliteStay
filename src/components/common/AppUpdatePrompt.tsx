@@ -34,7 +34,7 @@ export function AppUpdatePrompt() {
       role="status"
       aria-live="polite"
       aria-label="Application update notification"
-      className="fixed bottom-20 left-1/2 -translate-x-1/2 md:bottom-6 z-50 w-[calc(100vw-2rem)] max-w-4xl rounded-2xl border border-violet-200/90 bg-gradient-to-r from-violet-50/95 via-white/95 to-purple-50/95 p-4 sm:px-5 sm:py-4 text-slate-900 shadow-2xl shadow-violet-950/10 backdrop-blur-md animate-in fade-in slide-in-from-bottom-4 duration-200"
+      className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100vw-2rem)] max-w-4xl rounded-2xl border border-violet-200/90 bg-gradient-to-r from-violet-50/95 via-white/95 to-purple-50/95 p-4 sm:px-5 sm:py-4 text-slate-900 shadow-2xl shadow-violet-950/10 backdrop-blur-md animate-in fade-in slide-in-from-top-4 duration-200"
     >
       {/* Top-right NEW VERSION tag */}
       <span className="hidden sm:inline-flex items-center rounded-full bg-emerald-100/90 px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase text-emerald-700 absolute top-2.5 right-10">
