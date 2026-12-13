@@ -37,11 +37,13 @@ function detectBuildVersion(): string {
   return baseVersion;
 }
 
+const buildVersion = detectBuildVersion();
 const allowedOrigins = [...ALLOWED_ORIGIN_HOSTS];
 
 const nextConfig: NextConfig = {
+  generateBuildId: async () => buildVersion,
   env: {
-    NEXT_PUBLIC_APP_VERSION: detectBuildVersion(),
+    NEXT_PUBLIC_APP_VERSION: buildVersion,
   },
   allowedDevOrigins: allowedOrigins,
   experimental: {

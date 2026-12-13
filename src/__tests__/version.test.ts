@@ -3,7 +3,7 @@ import { BASE_APP_VERSION } from '@/config/version';
 import { detectAppVersion } from '@/lib/version/detect-version';
 
 describe('Smart Automatic Version Detection', () => {
-  it('ignores static NEXT_PUBLIC_APP_VERSION env and detects .next/BUILD_ID first', () => {
+  it('ignores static NEXT_PUBLIC_APP_VERSION env and prefers VERCEL_DEPLOYMENT_ID to match build-time injection', () => {
     const detected = detectAppVersion({
       cwd: '/app',
       env: {
@@ -19,34 +19,14 @@ describe('Smart Automatic Version Detection', () => {
 
     expect(detected).toEqual({
       version: BASE_APP_VERSION,
-      buildId: 'next-build-xyz',
-      fullVersion: `${BASE_APP_VERSION}+next-build-xyz`,
+      buildId: 'dpl_123',
+      fullVersion: `${BASE_APP_VERSION}+dpl_123`,
       commitSha: 'abcdef1',
-      source: 'next-build-id',
-    });
-  });
-
-  it('falls back to VERCEL_DEPLOYMENT_ID when BUILD_ID is absent', () => {
-    const detected = detectAppVersion({
-      env: {
-        NODE_ENV: 'production',
-        VERCEL_DEPLOYMENT_ID: 'dpl_999',
-        VERCEL_GIT_COMMIT_SHA: '1234567890',
-      },
-      existsSync: () => false,
-      getGitCommitSha: () => null,
-    });
-
-    expect(detected).toEqual({
-      version: BASE_APP_VERSION,
-      buildId: 'dpl_999',
-      fullVersion: `${BASE_APP_VERSION}+dpl_999`,
-      commitSha: '1234567',
       source: 'vercel-deployment',
     });
   });
 
-  it('falls back to VERCEL_GIT_COMMIT_SHA when BUILD_ID and deployment ID are absent', () => {
+  it('falls back to VERCEL_GIT_COMMIT_SHA when deployment ID is absent', () => {
     const detected = detectAppVersion({
       env: {
         NODE_ENV: 'production',
@@ -78,6 +58,24 @@ describe('Smart Automatic Version Detection', () => {
       fullVersion: `${BASE_APP_VERSION}+a1b2c3d`,
       commitSha: 'a1b2c3d',
       source: 'git-commit',
+    });
+  });
+
+  it('falls back to .next/BUILD_ID when deployment and git metadata are absent', () => {
+    const detected = detectAppVersion({
+      cwd: '/app',
+      env: { NODE_ENV: 'production' },
+      existsSync: () => true,
+      readFileSync: () => `${BASE_APP_VERSION}+next-build-xyz\n`,
+      getGitCommitSha: () => null,
+    });
+
+    expect(detected).toEqual({
+      version: BASE_APP_VERSION,
+      buildId: 'next-build-xyz',
+      fullVersion: `${BASE_APP_VERSION}+next-build-xyz`,
+      commitSha: null,
+      source: 'next-build-id',
     });
   });
 

@@ -76,26 +76,7 @@ export function detectAppVersion(
     shortSha(env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA) ||
     shortSha(env.GIT_COMMIT);
 
-  // 1. Prefer Next.js BUILD_ID generated uniquely per production build
-  try {
-    const buildIdPath = path.join(cwd, '.next', 'BUILD_ID');
-    if (existsSync(buildIdPath)) {
-      const nextBuildId = readFileSync(buildIdPath, 'utf8').trim();
-      if (nextBuildId) {
-        return {
-          version,
-          buildId: nextBuildId,
-          fullVersion: `${version}+${nextBuildId}`,
-          commitSha: envCommitSha ?? getGitSha(),
-          source: 'next-build-id',
-        };
-      }
-    }
-  } catch {
-    // Ignore filesystem read errors in serverless/edge environments
-  }
-
-  // 2. Vercel deployment ID
+  // 1. Vercel deployment ID (matches build-time NEXT_PUBLIC_APP_VERSION)
   const deploymentId = env.VERCEL_DEPLOYMENT_ID?.trim();
   if (deploymentId) {
     return {
@@ -107,7 +88,7 @@ export function detectAppVersion(
     };
   }
 
-  // 3. Vercel / CI Git commit SHA
+  // 2. Vercel / CI Git commit SHA
   if (envCommitSha) {
     return {
       version,
@@ -118,7 +99,7 @@ export function detectAppVersion(
     };
   }
 
-  // 4. Local Git commit SHA
+  // 3. Local Git commit SHA
   const gitSha = getGitSha();
   if (gitSha) {
     return {
@@ -128,6 +109,28 @@ export function detectAppVersion(
       commitSha: gitSha,
       source: 'git-commit',
     };
+  }
+
+  // 4. Next.js BUILD_ID (matches generateBuildId in next.config.ts)
+  try {
+    const buildIdPath = path.join(cwd, '.next', 'BUILD_ID');
+    if (existsSync(buildIdPath)) {
+      const nextBuildId = readFileSync(buildIdPath, 'utf8').trim();
+      if (nextBuildId) {
+        const normalizedBuildId = nextBuildId.startsWith(`${version}+`)
+          ? nextBuildId.slice(version.length + 1)
+          : nextBuildId;
+        return {
+          version,
+          buildId: normalizedBuildId,
+          fullVersion: `${version}+${normalizedBuildId}`,
+          commitSha: envCommitSha ?? null,
+          source: 'next-build-id',
+        };
+      }
+    }
+  } catch {
+    // Ignore filesystem read errors in serverless/edge environments
   }
 
   // 5. Canonical package.json version fallback
