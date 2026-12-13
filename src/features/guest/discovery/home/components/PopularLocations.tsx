@@ -72,7 +72,7 @@ export async function PopularLocations({
       <Container className="py-2">
         <div className="flex items-end justify-between mb-4">
           <h2 className="text-xl font-bold tracking-tight text-slate-900">
-            Search by Cities
+            Cities we are in
           </h2>
           <Link
             href="/s"
