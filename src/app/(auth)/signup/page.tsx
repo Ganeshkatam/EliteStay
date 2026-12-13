@@ -12,16 +12,7 @@ import {
 } from '@/features/auth/schemas/auth-schemas';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import {
-  Home,
-  User,
-  Mail,
-  Lock,
-  Eye,
-  EyeOff,
-  Check,
-  Building2,
-} from 'lucide-react';
+import { Home, User, Mail, Lock, Eye, EyeOff, Check } from 'lucide-react';
 import { OAuthButton } from '@/features/auth/components/OAuthButton';
 import { OAuthDivider } from '@/features/auth/components/OAuthDivider';
 
@@ -33,7 +24,6 @@ function SignupForm() {
   const nextParams = searchParams.get('next');
   const nextDestination = returnTo || nextParams || '/';
 
-  const [selectedRole, setSelectedRole] = useState<'guest' | 'host'>('guest');
   const [passwordValue, setPasswordValue] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(errorParam);
@@ -51,19 +41,9 @@ function SignupForm() {
   const hasLetterAndNumber =
     /[A-Za-z]/.test(passwordValue) && /\d/.test(passwordValue);
 
-  const handleRoleSelect = (role: 'guest' | 'host') => {
-    setSelectedRole(role);
-    if (typeof window !== 'undefined') {
-      try {
-        window.sessionStorage.setItem('elitestay:signup_role', role);
-      } catch {
-        // Ignore storage errors in restricted environments
-      }
-    }
-  };
-
   let headline = 'Get started with EliteStay';
-  let subheadline = 'Choose your role and create your account.';
+  let subheadline =
+    'Create your account and start your journey to better stays.';
 
   if (reason === 'booking') {
     headline = 'Create an account to book';
@@ -79,13 +59,6 @@ function SignupForm() {
   const onSubmit = async (data: SignupInput) => {
     setIsLoading(true);
     setServerError(null);
-    if (typeof window !== 'undefined') {
-      try {
-        window.sessionStorage.setItem('elitestay:signup_role', selectedRole);
-      } catch {
-        // Ignore storage errors in restricted environments
-      }
-    }
 
     const result = await signup(data);
     if (result?.error) {
@@ -115,67 +88,6 @@ function SignupForm() {
           {headline}
         </h1>
         <p className="text-sm text-slate-500">{subheadline}</p>
-      </div>
-
-      {/* Role selector */}
-      <div
-        className="grid grid-cols-2 gap-3"
-        role="radiogroup"
-        aria-label="Account role"
-      >
-        <button
-          type="button"
-          role="radio"
-          aria-checked={selectedRole === 'guest'}
-          onClick={() => handleRoleSelect('guest')}
-          className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-all ${
-            selectedRole === 'guest'
-              ? 'border-violet-600 bg-violet-50/60 ring-1 ring-violet-600'
-              : 'border-slate-200 bg-white hover:border-slate-300'
-          }`}
-        >
-          <div
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-              selectedRole === 'guest'
-                ? 'bg-violet-100 text-violet-700'
-                : 'bg-slate-100 text-slate-600'
-            }`}
-          >
-            <User className="h-4 w-4" />
-          </div>
-          <div className="min-w-0">
-            <div className="text-sm font-semibold text-slate-900">Guest</div>
-            <div className="text-xs text-slate-500 truncate">Book and stay</div>
-          </div>
-        </button>
-
-        <button
-          type="button"
-          role="radio"
-          aria-checked={selectedRole === 'host'}
-          onClick={() => handleRoleSelect('host')}
-          className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-all ${
-            selectedRole === 'host'
-              ? 'border-violet-600 bg-violet-50/60 ring-1 ring-violet-600'
-              : 'border-slate-200 bg-white hover:border-slate-300'
-          }`}
-        >
-          <div
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-              selectedRole === 'host'
-                ? 'bg-violet-100 text-violet-700'
-                : 'bg-slate-100 text-slate-600'
-            }`}
-          >
-            <Building2 className="h-4 w-4" />
-          </div>
-          <div className="min-w-0">
-            <div className="text-sm font-semibold text-slate-900">Host</div>
-            <div className="text-xs text-slate-500 truncate">
-              List and manage
-            </div>
-          </div>
-        </button>
       </div>
 
       {/* Form */}
