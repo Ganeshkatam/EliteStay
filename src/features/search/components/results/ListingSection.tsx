@@ -1,22 +1,58 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { ListingCardData } from '@/features/listings/types';
 import { ListingCard } from '@/features/guest/discovery/shared/components/ListingCard';
+import { ListingCardSkeleton } from '@/components/ui/listing-card-skeleton';
 import { SPACING } from '@/config/spacing';
 import { SearchViewMode } from '../../types';
 import { useSearchUI } from '../../context/SearchProvider';
 import { cn } from '@/lib/utils';
+
+const INITIAL_BATCH_SIZE = 6;
+const BATCH_INCREMENT = 6;
 
 interface ListingSectionProps {
   listings: ListingCardData[];
   viewMode?: SearchViewMode;
 }
 
-export function ListingSection({
+function ProgressiveListingGrid({
   listings,
-  viewMode = SearchViewMode.SPLIT,
-}: ListingSectionProps) {
-  const { isSearching } = useSearchUI();
+  viewMode,
+  isSearching,
+}: {
+  listings: ListingCardData[];
+  viewMode: SearchViewMode;
+  isSearching: boolean;
+}) {
+  const [visibleCount, setVisibleCount] = useState(() =>
+    Math.min(INITIAL_BATCH_SIZE, listings.length)
+  );
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  const hasMore = visibleCount < listings.length;
+  const visibleListings = listings.slice(0, visibleCount);
+  const remainingCount = Math.min(3, listings.length - visibleCount);
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel || !hasMore) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((prev) =>
+            Math.min(prev + BATCH_INCREMENT, listings.length)
+          );
+        }
+      },
+      { rootMargin: '250px' }
+    );
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [hasMore, listings.length]);
 
   const gridClasses =
     viewMode === SearchViewMode.LIST
@@ -25,7 +61,6 @@ export function ListingSection({
 
   return (
     <div className="relative w-full">
-      {/* Listing Cards Grid with Calm Opacity Transition (no layout shift) */}
       <div
         className={cn(
           gridClasses,
@@ -34,10 +69,38 @@ export function ListingSection({
         )}
         style={{ gap: SPACING.SEARCH_LAYOUT.cardGap }}
       >
-        {listings.map((listing) => (
-          <ListingCard key={listing.publicId} listing={listing} />
+        {visibleListings.map((listing, index) => (
+          <ListingCard
+            key={listing.publicId}
+            listing={listing}
+            priority={index < 4}
+          />
         ))}
+
+        {hasMore &&
+          Array.from({ length: remainingCount }).map((_, idx) => (
+            <ListingCardSkeleton key={`pending-${idx}`} />
+          ))}
       </div>
+
+      {hasMore && <div ref={sentinelRef} className="h-6 w-full" aria-hidden />}
     </div>
+  );
+}
+
+export function ListingSection({
+  listings,
+  viewMode = SearchViewMode.SPLIT,
+}: ListingSectionProps) {
+  const { isSearching } = useSearchUI();
+  const listingsKey = listings.map((l) => l.publicId).join(',');
+
+  return (
+    <ProgressiveListingGrid
+      key={listingsKey}
+      listings={listings}
+      viewMode={viewMode}
+      isSearching={isSearching}
+    />
   );
 }

@@ -1,17 +1,19 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { ListingCardData } from '@/features/listings/types';
 import { PLATFORM } from '@/config/platform';
 import { cn } from '@/lib/utils';
+import { ProgressiveImage } from '@/components/ui/progressive-image';
 
 interface ListingCardProps {
   listing: ListingCardData;
   aspectRatio?: 'square' | 'rail';
+  priority?: boolean;
 }
 
 export function ListingCard({
   listing,
   aspectRatio = 'square',
+  priority = false,
 }: ListingCardProps) {
   return (
     <Link
@@ -20,14 +22,15 @@ export function ListingCard({
     >
       <div
         className={cn(
-          'relative w-full overflow-hidden rounded-xl bg-gray-200 shadow-[0_2px_8px_rgba(0,0,0,0.04)]',
+          'relative w-full overflow-hidden rounded-xl bg-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)]',
           aspectRatio === 'rail' ? 'aspect-[4/3]' : 'aspect-square'
         )}
       >
-        <Image
+        <ProgressiveImage
           src={listing.imageUrl || '/images/placeholders/listing-1.png'}
           alt={listing.title}
           fill
+          priority={priority}
           className="object-cover transition-transform duration-300 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
