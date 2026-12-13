@@ -174,15 +174,24 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           />
         </svg>
 
-        {/* Bottom-left architectural residence cutout */}
+        {/* Bottom-left architectural residence cutout with atmospheric backlight */}
         <div className="pointer-events-none absolute bottom-0 left-0 hidden h-[46%] w-[46%] lg:block">
+          {/* Luminous lavender & warm amber rim backlight */}
+          <div
+            aria-hidden="true"
+            className="absolute -inset-x-10 -top-12 bottom-0 rounded-full bg-[radial-gradient(ellipse_at_45%_62%,rgba(233,213,255,0.72)_0%,rgba(167,139,250,0.36)_40%,transparent_72%)] blur-2xl"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute left-[18%] top-[12%] h-[65%] w-[65%] rounded-full bg-[radial-gradient(circle,rgba(253,186,116,0.28)_0%,rgba(196,181,253,0.16)_48%,transparent_75%)] blur-2xl"
+          />
           <Image
             src="/signupbuilding.png"
             alt="EliteStay curated residence"
             fill
             priority
             sizes="46vw"
-            className="object-contain object-left-bottom drop-shadow-[0_24px_48px_rgba(18,8,45,0.45)]"
+            className="relative z-10 object-contain object-left-bottom drop-shadow-[0_24px_48px_rgba(18,8,45,0.45)]"
           />
         </div>
 
