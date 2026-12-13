@@ -18,12 +18,16 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
-  Building2,
   ShieldCheck,
   Smartphone,
   ArrowLeft,
   Loader2,
   CheckCircle2,
+  Eye,
+  EyeOff,
+  Home,
+  Lock,
+  Mail,
 } from 'lucide-react';
 import { OAuthButton } from '@/features/auth/components/OAuthButton';
 import { OAuthDivider } from '@/features/auth/components/OAuthDivider';
@@ -60,6 +64,7 @@ function LoginForm() {
   const [isSubmittingCredentials, setIsSubmittingCredentials] = useState(false);
   const [isSubmittingMfa, setIsSubmittingMfa] = useState(false);
   const [isCancelling, setIsCancelling] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   // MFA State
   const [mfaFactors, setMfaFactors] = useState<MfaFactorSummary[]>([]);
@@ -73,8 +78,8 @@ function LoginForm() {
   // Resolved destination
   const destination = returnTo || nextParams || '/';
 
-  let headline = 'Sign in to your account';
-  let subheadline = '';
+  let headline = 'Sign in to EliteStay';
+  let subheadline = 'Access your bookings, stays, and more.';
 
   if (reason === 'booking') {
     headline = 'Continue your booking';
@@ -184,9 +189,11 @@ function LoginForm() {
     return (
       <div className="space-y-6">
         <div className="mb-8">
-          <Link href="/" className="flex items-center gap-2">
-            <Building2 className="h-8 w-8 text-blue-600" />
-            <span className="text-2xl font-bold text-slate-900 tracking-tight">
+          <Link href="/" className="inline-flex items-center gap-2">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50 border border-violet-200 text-violet-600">
+              <Home className="h-5 w-5" />
+            </span>
+            <span className="text-xl font-bold text-slate-900 tracking-tight">
               EliteStay
             </span>
           </Link>
@@ -280,9 +287,11 @@ function LoginForm() {
     return (
       <div className="space-y-6">
         <div className="mb-8">
-          <Link href="/" className="flex items-center gap-2">
-            <Building2 className="h-8 w-8 text-blue-600" />
-            <span className="text-2xl font-bold text-slate-900 tracking-tight">
+          <Link href="/" className="inline-flex items-center gap-2">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50 border border-violet-200 text-violet-600">
+              <Home className="h-5 w-5" />
+            </span>
+            <span className="text-xl font-bold text-slate-900 tracking-tight">
               EliteStay
             </span>
           </Link>
@@ -389,114 +398,136 @@ function LoginForm() {
   // RENDER: Step 1 - Initial Credentials
   return (
     <>
-      <div className="mb-10">
-        <Link href="/" className="flex items-center gap-2">
-          <Building2 className="h-8 w-8 text-blue-600" />
-          <span className="text-2xl font-bold text-slate-900 tracking-tight">
+      <div className="mb-6 flex flex-col items-center text-center">
+        <Link
+          href="/"
+          className="inline-flex flex-col items-center gap-1.5 mb-5"
+        >
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-violet-200 bg-violet-50 text-violet-600 shadow-xs">
+            <Home className="h-6 w-6" />
+          </span>
+          <span className="text-lg font-bold text-slate-900 tracking-tight">
             EliteStay
           </span>
         </Link>
+
+        <span className="inline-flex items-center rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold text-violet-700 mb-3">
+          Welcome back
+        </span>
+
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
+          {headline}
+        </h2>
+        {subheadline && (
+          <p className="mt-1.5 text-sm text-slate-600">{subheadline}</p>
+        )}
       </div>
 
-      <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-        {headline}
-      </h2>
-      {subheadline && (
-        <p className="mt-2 text-lg text-slate-600">{subheadline}</p>
-      )}
-      <p className="mt-2 text-sm text-slate-600">
-        Don&apos;t have an account?{' '}
-        <Link
-          href="/signup"
-          className="font-semibold text-blue-600 hover:text-blue-500"
-        >
-          Sign up
-        </Link>
-      </p>
-
-      <div className="mt-8">
-        <OAuthButton provider="google" next={destination} className="w-full" />
-
-        <OAuthDivider text="or continue with email" />
-
-        <form
-          onSubmit={handleSubmit(onCredentialsSubmit)}
-          className="space-y-6"
-        >
-          <div>
-            <label className="block text-sm font-medium leading-6 text-slate-900">
-              Email address
-            </label>
-            <div className="mt-2">
-              <Input
-                {...register('email')}
-                type="email"
-                autoComplete="email"
-                disabled={isSubmittingCredentials}
-                className="w-full"
-                placeholder="you@example.com"
-              />
-              {errors.email && (
-                <p className="mt-2 text-sm text-red-600">
-                  {errors.email.message}
-                </p>
-              )}
-            </div>
-          </div>
-
-          <div>
-            <div className="flex items-center justify-between">
-              <label className="block text-sm font-medium leading-6 text-slate-900">
-                Password
-              </label>
-              <div className="text-sm leading-6">
-                <Link
-                  href="/forgot-password"
-                  className="font-semibold text-blue-600 hover:text-blue-500"
-                >
-                  Forgot password?
-                </Link>
-              </div>
-            </div>
-            <div className="mt-2">
-              <Input
-                {...register('password')}
-                type="password"
-                autoComplete="current-password"
-                disabled={isSubmittingCredentials}
-                className="w-full"
-              />
-              {errors.password && (
-                <p className="mt-2 text-sm text-red-600">
-                  {errors.password.message}
-                </p>
-              )}
-            </div>
-          </div>
-
-          {serverError && (
-            <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-800">
-              {serverError}
-            </div>
-          )}
-
-          <div>
-            <Button
-              type="submit"
-              className="w-full bg-slate-900 text-white hover:bg-slate-800 h-11"
+      <form onSubmit={handleSubmit(onCredentialsSubmit)} className="space-y-4">
+        <div>
+          <label className="block text-sm font-medium text-slate-800 mb-1.5">
+            Email
+          </label>
+          <div className="relative">
+            <Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Input
+              {...register('email')}
+              type="email"
+              autoComplete="email"
               disabled={isSubmittingCredentials}
-            >
-              {isSubmittingCredentials ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                  Signing in...
-                </>
-              ) : (
-                'Sign in'
-              )}
-            </Button>
+              className="w-full h-11 pl-10 rounded-xl border-slate-200 focus-visible:ring-violet-600"
+              placeholder="you@example.com"
+            />
           </div>
-        </form>
+          {errors.email && (
+            <p className="mt-1.5 text-xs text-red-600">
+              {errors.email.message}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-slate-800 mb-1.5">
+            Password
+          </label>
+          <div className="relative">
+            <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Input
+              {...register('password')}
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              disabled={isSubmittingCredentials}
+              placeholder="••••••••••••"
+              className="w-full h-11 pl-10 pr-10 rounded-xl border-slate-200 focus-visible:ring-violet-600"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+            >
+              {showPassword ? (
+                <EyeOff className="h-4 w-4" />
+              ) : (
+                <Eye className="h-4 w-4" />
+              )}
+            </button>
+          </div>
+          {errors.password && (
+            <p className="mt-1.5 text-xs text-red-600">
+              {errors.password.message}
+            </p>
+          )}
+          <div className="mt-1.5 flex justify-end">
+            <Link
+              href="/forgot-password"
+              className="text-xs font-semibold text-violet-600 hover:text-violet-700"
+            >
+              Forgot password?
+            </Link>
+          </div>
+        </div>
+
+        {serverError && (
+          <div className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm font-medium text-red-800">
+            {serverError}
+          </div>
+        )}
+
+        <Button
+          type="submit"
+          className="w-full h-11 rounded-xl bg-violet-600 text-white font-semibold hover:bg-violet-700 shadow-md shadow-violet-600/20"
+          disabled={isSubmittingCredentials}
+        >
+          {isSubmittingCredentials ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin mr-2" />
+              Signing in...
+            </>
+          ) : (
+            'Sign in'
+          )}
+        </Button>
+      </form>
+
+      <div className="mt-6">
+        <OAuthDivider text="or continue with" />
+
+        <OAuthButton
+          provider="google"
+          next={destination}
+          className="w-full h-11 rounded-xl border-slate-200 font-medium hover:bg-slate-50"
+        />
+
+        <p className="mt-6 text-center text-sm text-slate-600">
+          Don&apos;t have an account?{' '}
+          <Link
+            href="/signup"
+            className="font-semibold text-violet-600 hover:text-violet-700"
+          >
+            Create one
+          </Link>
+        </p>
       </div>
     </>
   );
