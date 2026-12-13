@@ -1,5 +1,7 @@
+import { detectNotificationProvider } from './providers';
+
 export const NotificationConfig = {
-  defaultProvider: process.env.NOTIFICATION_PROVIDER || 'noop',
+  defaultProvider: detectNotificationProvider(),
   channels: {
     email: {
       enabled: true,

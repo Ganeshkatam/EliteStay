@@ -3,9 +3,11 @@ import { createClient } from '@/lib/supabase/server';
 import { recordBusinessEvent } from '@/lib/observability/events/business-events';
 import { auditLogger } from '@/lib/audit/audit-logger';
 import { AuditEventType } from '@/lib/audit/audit-events';
+import { resolveSafeOrigin } from '@/lib/security/origins';
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
+  const safeOrigin = resolveSafeOrigin(origin);
   const code = searchParams.get('code');
   const error = searchParams.get('error');
   const errorDescription = searchParams.get('error_description');
@@ -22,7 +24,7 @@ export async function GET(request: Request) {
       { errorDescription }
     );
     return NextResponse.redirect(
-      `${origin}/login?error=${encodeURIComponent(error)}`
+      `${safeOrigin}/login?error=${encodeURIComponent(error)}`
     );
   }
 
@@ -61,7 +63,7 @@ export async function GET(request: Request) {
 
       // Redirect the user to their safe destination.
       // This automatically resumes reservations or onboarding if safeNext is set to those routes.
-      return NextResponse.redirect(`${origin}${safeNext}`);
+      return NextResponse.redirect(`${safeOrigin}${safeNext}`);
     } else {
       console.error(
         'OAuth Callback Error exchanging code for session:',
@@ -75,5 +77,5 @@ export async function GET(request: Request) {
   }
 
   // If there's no code or there was an error exchanging the code
-  return NextResponse.redirect(`${origin}/login?error=auth_failed`);
+  return NextResponse.redirect(`${safeOrigin}/login?error=auth_failed`);
 }

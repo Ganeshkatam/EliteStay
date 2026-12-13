@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import '@/config/env';
+import { PRIMARY_ORIGIN } from '@/config/origins';
 import { InactivityRefresh } from '@/components/common/InactivityRefresh';
 import { AppUpdatePrompt } from '@/components/common/AppUpdatePrompt';
 
@@ -13,9 +14,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL || 'https://elite-stay-one.vercel.app'
-  ),
+  metadataBase: new URL(PRIMARY_ORIGIN),
   title: {
     default: 'EliteStay | Premium Accommodation & Living',
     template: '%s | EliteStay',

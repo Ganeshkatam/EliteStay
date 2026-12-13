@@ -1,47 +1,19 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
+import { detectAppVersion } from '@/lib/version/detect-version';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-function getBuildIdentifier(): string {
-  // 1. Check explicit environment version or commit SHA
-  if (process.env.NEXT_PUBLIC_APP_VERSION) {
-    return process.env.NEXT_PUBLIC_APP_VERSION;
-  }
-  if (process.env.VERCEL_GIT_COMMIT_SHA) {
-    return process.env.VERCEL_GIT_COMMIT_SHA;
-  }
-  if (process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA) {
-    return process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA;
-  }
-
-  // 2. Try reading Next.js BUILD_ID generated at build time
-  try {
-    const buildIdPath = path.join(process.cwd(), '.next', 'BUILD_ID');
-    if (fs.existsSync(buildIdPath)) {
-      const buildId = fs.readFileSync(buildIdPath, 'utf8').trim();
-      if (buildId) return buildId;
-    }
-  } catch {
-    // Ignore filesystem read errors in serverless environments
-  }
-
-  // 3. Fallback to deployment ID or static fallback
-  return (
-    process.env.VERCEL_DEPLOYMENT_ID ||
-    process.env.BUILD_ID ||
-    'v1.0.0-production'
-  );
-}
-
-const CURRENT_VERSION = getBuildIdentifier();
+const DETECTED_VERSION = detectAppVersion();
 
 export async function GET() {
   return NextResponse.json(
     {
-      version: CURRENT_VERSION,
+      version: DETECTED_VERSION.fullVersion,
+      appVersion: DETECTED_VERSION.version,
+      buildId: DETECTED_VERSION.buildId,
+      commitSha: DETECTED_VERSION.commitSha,
+      source: DETECTED_VERSION.source,
       timestamp: Date.now(),
       status: 'ok',
     },

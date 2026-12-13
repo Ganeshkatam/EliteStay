@@ -1,43 +1,48 @@
 import type { NextConfig } from 'next';
+import { execSync } from 'child_process';
 import './src/config/env';
+import { ALLOWED_ORIGIN_HOSTS } from './src/config/origins';
+import packageJson from './package.json';
 
-function extractHost(urlStr?: string): string | null {
-  if (!urlStr) return null;
-  try {
-    const formatted =
-      urlStr.startsWith('http://') || urlStr.startsWith('https://')
-        ? urlStr
-        : `https://${urlStr}`;
-    return new URL(formatted).host;
-  } catch {
-    return null;
+function detectBuildVersion(): string {
+  const baseVersion = packageJson.version || '1.0.0';
+  const deploymentId = process.env.VERCEL_DEPLOYMENT_ID?.trim();
+  if (deploymentId) {
+    return `${baseVersion}+${deploymentId}`;
   }
+  const envSha = (
+    process.env.VERCEL_GIT_COMMIT_SHA ||
+    process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA ||
+    process.env.GIT_COMMIT ||
+    ''
+  )
+    .trim()
+    .slice(0, 7);
+  if (envSha) {
+    return `${baseVersion}+${envSha}`;
+  }
+  try {
+    const gitSha = execSync('git rev-parse --short HEAD', {
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 1500,
+    })
+      .toString()
+      .trim();
+    if (gitSha) {
+      return `${baseVersion}+${gitSha}`;
+    }
+  } catch {
+    // Git not available in build environment
+  }
+  return baseVersion;
 }
 
-const envHosts = [
-  extractHost(process.env.NEXT_PUBLIC_SITE_URL),
-  extractHost(process.env.NEXT_PUBLIC_APP_URL),
-  extractHost(process.env.VERCEL_URL),
-  extractHost(process.env.VERCEL_PROJECT_PRODUCTION_URL),
-].filter((h): h is string => Boolean(h));
-
-const allowedOrigins = Array.from(
-  new Set([
-    'localhost',
-    'localhost:3000',
-    'localhost:3001',
-    'localhost:3002',
-    '127.0.0.1',
-    '127.0.0.1:3000',
-    '127.0.0.1:3001',
-    '127.0.0.1:3002',
-    '*.localhost',
-    'elite-stay-one.vercel.app',
-    ...envHosts,
-  ])
-);
+const allowedOrigins = [...ALLOWED_ORIGIN_HOSTS];
 
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_APP_VERSION: detectBuildVersion(),
+  },
   allowedDevOrigins: allowedOrigins,
   experimental: {
     serverActions: {
