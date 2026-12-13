@@ -115,6 +115,7 @@ export function SearchMap({ listings }: { listings: ListingCardData[] }) {
         mapStyle={mapConfig.styleUrl as any}
         minZoom={mapConfig.minZoom}
         maxZoom={mapConfig.maxZoom}
+        maxBounds={mapConfig.maxBounds}
         onMoveEnd={handleMapMove}
         fadeDuration={0}
         renderWorldCopies={false}

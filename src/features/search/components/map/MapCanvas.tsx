@@ -27,10 +27,20 @@ export function MapCanvas({ children, onViewportChange }: MapCanvasProps) {
   const { map } = useSearchData();
   const mapConfig = getMapConfig();
 
-  // Fallback to neutral view if center not available
-  const initialLat = map.centerLat ?? 20.5937;
-  const initialLng = map.centerLng ?? 78.9629;
-  const initialZoom = map.zoom ?? (map.centerLat != null ? 12 : 4);
+  // Fallback to neutral India view and clamp coordinates inside configured premises
+  const rawLat = map.centerLat ?? 20.5937;
+  const rawLng = map.centerLng ?? 78.9629;
+  const bounds = mapConfig.maxBounds;
+  const initialLat = bounds
+    ? Math.min(Math.max(rawLat, bounds[1]), bounds[3])
+    : rawLat;
+  const initialLng = bounds
+    ? Math.min(Math.max(rawLng, bounds[0]), bounds[2])
+    : rawLng;
+  const initialZoom = Math.max(
+    mapConfig.minZoom,
+    map.zoom ?? (map.centerLat != null ? 12 : 4.5)
+  );
 
   const handleMapMove = useCallback(
     (evt: ViewStateChangeEvent) => {
@@ -66,6 +76,7 @@ export function MapCanvas({ children, onViewportChange }: MapCanvasProps) {
       mapStyle={mapConfig.styleUrl as string}
       minZoom={mapConfig.minZoom}
       maxZoom={mapConfig.maxZoom}
+      maxBounds={mapConfig.maxBounds}
       onMoveEnd={handleMapMove}
       fadeDuration={0}
       renderWorldCopies={false}

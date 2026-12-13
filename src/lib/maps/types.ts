@@ -18,4 +18,6 @@ export interface MapConfig {
   minZoom: number;
   maxZoom: number;
   worldCopies: boolean;
+  /** [west, south, east, north] geographic bounds */
+  maxBounds?: [number, number, number, number];
 }

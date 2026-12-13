@@ -49,6 +49,7 @@ export function LocationMap({ latitude, longitude, city }: LocationMapProps) {
         style: mapConfig.styleUrl as string,
         center: [longitude, latitude],
         zoom: 14,
+        maxBounds: mapConfig.maxBounds,
         interactive: false, // Prevent scrolling from hijacking the page
         fadeDuration: 0,
         renderWorldCopies: false,
