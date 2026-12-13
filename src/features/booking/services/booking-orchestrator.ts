@@ -16,6 +16,19 @@ import { ApplicationService } from '@/features/application/services/application.
 import { ApplicantProfileRepository } from '@/features/application/repositories/applicant-profile.repository';
 import { ApplicationRepository } from '@/features/application/repositories/application.repository';
 
+function computeCheckOutDate(
+  moveInDate: string,
+  leaseDurationMonths: number
+): string {
+  const start = new Date(moveInDate);
+  if (Number.isNaN(start.getTime())) {
+    return moveInDate;
+  }
+  const end = new Date(start);
+  end.setMonth(end.getMonth() + Math.max(1, leaseDurationMonths));
+  return end.toISOString().slice(0, 10);
+}
+
 export class BookingOrchestrator {
   /**
    * Executes the full transactional booking flow safely.
@@ -28,11 +41,15 @@ export class BookingOrchestrator {
       // 1. Validate Intent (Draft stage logic)
       BookingIntentService.validate(intent);
 
-      // Idempotency check: did we already process this?
+      // Idempotency check scoped strictly to the authenticated guest
       const existing = await BookingRepository.getByIdempotencyKey(
-        intent.idempotencyKey
+        intent.idempotencyKey,
+        guestId
       );
       if (existing) {
+        if (existing.guestId !== guestId) {
+          throw new Error('Unauthorized idempotency replay.');
+        }
         return existing;
       }
 
@@ -73,14 +90,17 @@ export class BookingOrchestrator {
       throw new Error('Property is not available for these dates.');
     }
 
-    // 4. Acquire Distributed Lock
+    // 4. Acquire Distributed Lock across the full stay interval
+    const checkOutDate = computeCheckOutDate(
+      intent.moveInDate,
+      intent.leaseDurationMonths
+    );
     let lockToken: string | null = null;
     try {
-      // Lock based on moveInDate for the check (we'd use end date if we mapped perfectly, but using moveInDate for standard locking compat)
       lockToken = await LockService.acquireBookingLock(
         intent.propertyId,
         intent.moveInDate,
-        intent.moveInDate
+        checkOutDate
       );
 
       // 5. Snapshot Pricing
@@ -109,14 +129,21 @@ export class BookingOrchestrator {
       console.error('[BookingOrchestrator] Instant flow failed:', error);
       throw error;
     } finally {
-      // 10. Always Release Lock
+      // 10. Always Release Lock without masking primary outcome
       if (lockToken) {
-        await LockService.releaseBookingLock(
-          intent.propertyId,
-          intent.moveInDate,
-          intent.moveInDate,
-          lockToken
-        );
+        try {
+          await LockService.releaseBookingLock(
+            intent.propertyId,
+            intent.moveInDate,
+            checkOutDate,
+            lockToken
+          );
+        } catch (releaseErr) {
+          console.warn(
+            '[BookingOrchestrator] Failed to release booking lock:',
+            releaseErr
+          );
+        }
       }
     }
   }

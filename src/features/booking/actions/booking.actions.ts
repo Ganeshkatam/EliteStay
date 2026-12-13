@@ -2,16 +2,16 @@
 
 import { BookingIntent } from '../types/booking.types';
 import { BookingOrchestrator } from '../services/booking-orchestrator';
-import { createStaticClient } from '@/lib/supabase/server';
+import { createClient } from '@/lib/supabase/server';
 
 export async function processBookingIntent(intent: BookingIntent) {
-  const supabase = createStaticClient();
+  const supabase = await createClient();
   const {
-    data: { session },
+    data: { user },
     error,
-  } = await supabase.auth.getSession();
+  } = await supabase.auth.getUser();
 
-  if (error || !session?.user) {
+  if (error || !user) {
     return {
       success: false,
       error: 'Unauthorized: Please log in to book a property.',
@@ -19,10 +19,7 @@ export async function processBookingIntent(intent: BookingIntent) {
   }
 
   try {
-    const result = await BookingOrchestrator.processIntent(
-      session.user.id,
-      intent
-    );
+    const result = await BookingOrchestrator.processIntent(user.id, intent);
     const type =
       'leaseDurationMonths' in result && !('status' in result)
         ? 'UNKNOWN'
@@ -30,11 +27,12 @@ export async function processBookingIntent(intent: BookingIntent) {
           ? 'RESERVATION'
           : 'APPLICATION';
     return { success: true, id: result.id, type };
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const message =
+      err instanceof Error ? err.message : 'Booking failed. Please try again.';
     return {
       success: false,
-      error: err.message || 'Booking failed. Please try again.',
+      error: message,
     };
   }
 }

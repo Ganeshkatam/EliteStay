@@ -12,9 +12,30 @@ import {
 } from '../events/event-bus';
 
 // Inject provider (in a real DI container this would be provided)
-const paymentProvider: PaymentProvider = new MockPaymentProvider();
+const defaultPaymentProvider: PaymentProvider = new MockPaymentProvider();
+
+function assertPaymentProviderReady(provider: PaymentProvider): void {
+  if (
+    provider instanceof MockPaymentProvider &&
+    process.env.NODE_ENV === 'production' &&
+    process.env.ALLOW_MOCK_PAYMENTS !== 'true'
+  ) {
+    throw new Error(
+      'Payment provider is not configured for production execution.'
+    );
+  }
+}
 
 export class PaymentService {
+  private static provider: PaymentProvider = defaultPaymentProvider;
+
+  /**
+   * Allows replacing the payment provider (e.g. for production adapters or tests).
+   */
+  static setProvider(provider: PaymentProvider): void {
+    this.provider = provider;
+  }
+
   /**
    * Authorizes payment and transitions to PAYMENT_AUTHORIZED.
    */
@@ -22,6 +43,8 @@ export class PaymentService {
     reservation: StayReservation
   ): Promise<StayReservation> {
     return observeService('PaymentService', 'authorizePayment', async () => {
+      assertPaymentProviderReady(this.provider);
+
       // 1. Transition to PENDING_PAYMENT to indicate we're calling external service
       let activeReservation = await BookingRepository.transitionState(
         reservation,
@@ -31,7 +54,7 @@ export class PaymentService {
 
       try {
         // 2. Call external provider
-        const intent = await paymentProvider.authorize(
+        const intent = await this.provider.authorize(
           activeReservation.pricing.totalInitialPayment,
           activeReservation.pricing.currency,
           activeReservation.id
@@ -67,31 +90,61 @@ export class PaymentService {
   }
 
   /**
-   * Captures an authorized payment and confirms the booking.
+   * Captures an authorized payment first, then confirms the booking.
    */
   static async captureAndConfirm(
     reservation: StayReservation
   ): Promise<StayReservation> {
     return observeService('PaymentService', 'captureAndConfirm', async () => {
+      assertPaymentProviderReady(this.provider);
+
       if (!reservation.paymentIntentId) {
         throw new Error('No payment intent to capture.');
       }
 
-      const activeReservation = await BookingRepository.transitionState(
-        reservation,
-        'PAYMENT_AUTHORIZED',
-        'CONFIRMED'
-      );
+      // 1. Capture payment BEFORE confirming the reservation
+      let captured = false;
+      try {
+        captured = await this.provider.capture(reservation.paymentIntentId);
+      } catch (captureError) {
+        await BookingRepository.transitionState(
+          reservation,
+          'PAYMENT_AUTHORIZED',
+          'PAYMENT_FAILED'
+        ).catch(() => {});
+        throw captureError;
+      }
 
-      const captured = await paymentProvider.capture(
-        reservation.paymentIntentId
-      );
       if (!captured) {
-        // In reality, this requires manual intervention or refund queueing if it fails post-confirmation
-        // But for our state machine, we'll revert to FAILED or leave it for reconciliation.
+        await BookingRepository.transitionState(
+          reservation,
+          'PAYMENT_AUTHORIZED',
+          'PAYMENT_FAILED'
+        ).catch(() => {});
         throw new Error(
           `Failed to capture payment intent ${reservation.paymentIntentId}`
         );
+      }
+
+      // 2. Transition to CONFIRMED only after capture succeeds
+      let activeReservation: StayReservation;
+      try {
+        activeReservation = await BookingRepository.transitionState(
+          reservation,
+          'PAYMENT_AUTHORIZED',
+          'CONFIRMED'
+        );
+      } catch (confirmError) {
+        // Best-effort compensating refund if DB confirmation fails post-capture
+        await this.provider
+          .refund(reservation.paymentIntentId)
+          .catch((refundErr) => {
+            console.error(
+              '[PaymentService] Compensation refund failed after post-capture DB error:',
+              refundErr
+            );
+          });
+        throw confirmError;
       }
 
       EventBus.stage(
@@ -120,7 +173,7 @@ export class PaymentService {
       );
 
       if (reservation.paymentIntentId) {
-        await paymentProvider.cancel(reservation.paymentIntentId);
+        await this.provider.cancel(reservation.paymentIntentId);
       }
 
       EventBus.stage(

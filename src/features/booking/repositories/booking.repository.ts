@@ -107,11 +107,12 @@ export class BookingRepository {
   }
 
   /**
-   * Retrieves a reservation by idempotency key.
-   * Useful for handling retries.
+   * Retrieves a reservation by idempotency key scoped to the authenticated guest.
+   * Useful for handling retries without cross-user data exposure.
    */
   static async getByIdempotencyKey(
-    idempotencyKey: string
+    idempotencyKey: string,
+    guestId: string
   ): Promise<StayReservation | null> {
     return observeRepository(
       'BookingRepository',
@@ -123,7 +124,8 @@ export class BookingRepository {
           .from('reservations')
           .select('*')
           .eq('idempotency_key', idempotencyKey)
-          .single();
+          .eq('guest_id', guestId)
+          .maybeSingle();
 
         if (error || !data) return null;
         return this.mapToDomain(data);
