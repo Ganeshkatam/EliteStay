@@ -91,12 +91,25 @@ export class PaymentService {
 
   /**
    * Captures an authorized payment first, then confirms the booking.
+   * Handles ambiguous provider errors without falsely marking PAYMENT_FAILED
+   * and avoids duplicate captures when already CONFIRMED.
    */
   static async captureAndConfirm(
     reservation: StayReservation
   ): Promise<StayReservation> {
     return observeService('PaymentService', 'captureAndConfirm', async () => {
       assertPaymentProviderReady(this.provider);
+
+      // Idempotency guard: never double-capture an already confirmed reservation
+      if (reservation.status === 'CONFIRMED') {
+        return reservation;
+      }
+
+      if (reservation.status !== 'PAYMENT_AUTHORIZED') {
+        throw new Error(
+          `Cannot capture payment from status ${reservation.status}.`
+        );
+      }
 
       if (!reservation.paymentIntentId) {
         throw new Error('No payment intent to capture.');
@@ -107,11 +120,19 @@ export class PaymentService {
       try {
         captured = await this.provider.capture(reservation.paymentIntentId);
       } catch (captureError) {
-        await BookingRepository.transitionState(
-          reservation,
-          'PAYMENT_AUTHORIZED',
-          'PAYMENT_FAILED'
-        ).catch(() => {});
+        // Ambiguous outcome (timeout / network error): leave in PAYMENT_AUTHORIZED
+        // for gateway reconciliation instead of falsely marking PAYMENT_FAILED.
+        console.error(
+          '[PaymentService] Ambiguous capture outcome; reconciliation required:',
+          {
+            reservationId: reservation.id,
+            paymentIntentId: reservation.paymentIntentId,
+            error:
+              captureError instanceof Error
+                ? captureError.message
+                : String(captureError),
+          }
+        );
         throw captureError;
       }
 
@@ -136,14 +157,32 @@ export class PaymentService {
         );
       } catch (confirmError) {
         // Best-effort compensating refund if DB confirmation fails post-capture
-        await this.provider
-          .refund(reservation.paymentIntentId)
-          .catch((refundErr) => {
+        try {
+          const refunded = await this.provider.refund(
+            reservation.paymentIntentId
+          );
+          if (!refunded) {
             console.error(
-              '[PaymentService] Compensation refund failed after post-capture DB error:',
-              refundErr
+              '[PaymentService] Compensation refund returned false; manual reconciliation required:',
+              {
+                reservationId: reservation.id,
+                paymentIntentId: reservation.paymentIntentId,
+              }
             );
-          });
+          }
+        } catch (refundErr) {
+          console.error(
+            '[PaymentService] Compensation refund threw after post-capture DB error:',
+            {
+              reservationId: reservation.id,
+              paymentIntentId: reservation.paymentIntentId,
+              error:
+                refundErr instanceof Error
+                  ? refundErr.message
+                  : String(refundErr),
+            }
+          );
+        }
         throw confirmError;
       }
 

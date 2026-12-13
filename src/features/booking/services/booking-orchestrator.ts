@@ -16,17 +16,30 @@ import { ApplicationService } from '@/features/application/services/application.
 import { ApplicantProfileRepository } from '@/features/application/repositories/applicant-profile.repository';
 import { ApplicationRepository } from '@/features/application/repositories/application.repository';
 
-function computeCheckOutDate(
+export function computeCheckOutDate(
   moveInDate: string,
   leaseDurationMonths: number
 ): string {
-  const start = new Date(moveInDate);
-  if (Number.isNaN(start.getTime())) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(moveInDate);
+  if (!match) {
     return moveInDate;
   }
-  const end = new Date(start);
-  end.setMonth(end.getMonth() + Math.max(1, leaseDurationMonths));
-  return end.toISOString().slice(0, 10);
+  const year = Number(match[1]);
+  const monthIndex = Number(match[2]) - 1;
+  const day = Number(match[3]);
+  const monthsToAdd = Math.max(1, leaseDurationMonths);
+
+  const targetMonthTotal = monthIndex + monthsToAdd;
+  const targetYear = year + Math.floor(targetMonthTotal / 12);
+  const targetMonth = targetMonthTotal % 12;
+  const lastDayOfTargetMonth = new Date(
+    Date.UTC(targetYear, targetMonth + 1, 0)
+  ).getUTCDate();
+  const clampedDay = Math.min(day, lastDayOfTargetMonth);
+
+  return new Date(Date.UTC(targetYear, targetMonth, clampedDay))
+    .toISOString()
+    .slice(0, 10);
 }
 
 export class BookingOrchestrator {
