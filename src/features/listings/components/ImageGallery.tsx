@@ -61,13 +61,24 @@ export function ImageGallery({ images }: ImageGalleryProps) {
 
   const mainImage = images[0];
   const gridImages = images.slice(1, 5);
+  const count = Math.min(images.length, 5);
+
+  const mainSpanClass =
+    count === 1 ? 'col-span-4 row-span-2' : 'col-span-2 row-span-2';
+
+  const getGridItemClass = (idx: number) => {
+    if (count === 2) return 'col-span-2 row-span-2';
+    if (count === 3) return 'col-span-2 row-span-1';
+    if (count === 4 && idx === 2) return 'col-span-2 row-span-1';
+    return 'col-span-1 row-span-1';
+  };
 
   return (
     <div className="relative w-full">
       {/* Desktop Grid Layout */}
       <div className="hidden md:grid grid-cols-4 grid-rows-2 gap-2 h-[50vh] min-h-[400px] max-h-[600px] rounded-2xl overflow-hidden relative">
         <div
-          className="col-span-2 row-span-2 relative group cursor-pointer"
+          className={cn(mainSpanClass, 'relative group cursor-pointer')}
           onClick={() => setShowAll(true)}
         >
           <Image
@@ -76,7 +87,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
             priority
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes={count === 1 ? '100vw' : '(max-width: 768px) 100vw, 50vw'}
           />
           <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/10" />
         </div>
@@ -84,8 +95,11 @@ export function ImageGallery({ images }: ImageGalleryProps) {
         {gridImages.map((img, idx) => (
           <div
             key={idx}
-            className="relative group cursor-pointer"
-            onClick={() => setShowAll(true)}
+            className={cn(
+              getGridItemClass(idx),
+              'relative group cursor-pointer'
+            )}
+            onClick={() => openModal(idx + 1)}
           >
             <Image
               src={img.url}
