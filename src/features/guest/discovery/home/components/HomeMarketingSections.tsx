@@ -5,13 +5,10 @@ import {
   Building2,
   CalendarRange,
   FileCheck2,
-  GraduationCap,
   Home,
-  Percent,
   Search,
   ShieldCheck,
   Sparkles,
-  Tag,
 } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 
@@ -69,102 +66,6 @@ const JOURNEY_STEPS = [
       'Track your lease, payments, and stay updates in one place from move-in to move-out.',
   },
 ] as const;
-
-const RESIDENT_OFFERS = [
-  {
-    badge: 'CO-LIVING PERK',
-    icon: Tag,
-    title: 'Zero Deposit on Select Studios',
-    subtitle:
-      'Move in without heavy upfront security deposits on verified co-living suites.',
-    highlight: 'Save up to ₹30,000',
-    href: '/s?accommodation_type_name=Co-living',
-    gradient: 'from-indigo-600 to-blue-700',
-  },
-  {
-    badge: 'STUDENT SPECIAL',
-    icon: GraduationCap,
-    title: '10% Off First Month Stay',
-    subtitle:
-      'Exclusive move-in savings for university & coaching students across active cities.',
-    highlight: 'Code: CAMPUS10',
-    href: '/s?accommodation_type_name=Hostel',
-    gradient: 'from-emerald-600 to-teal-700',
-  },
-  {
-    badge: '6+ MONTH LEASE',
-    icon: Percent,
-    title: 'Locked-In Monthly Pricing',
-    subtitle:
-      'Zero mid-lease rent hikes and priority maintenance on long-term residencies.',
-    highlight: '0% Brokerage',
-    href: '/s',
-    gradient: 'from-slate-800 to-slate-950',
-  },
-] as const;
-
-export function HomeOffersSection() {
-  return (
-    <Container className="py-2">
-      <div className="mb-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-        <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-rose-600">
-            Exclusive Offers
-          </span>
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 mt-1">
-            Move-in deals & resident perks
-          </h2>
-        </div>
-        <Link
-          href="/s"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-indigo-600 transition-colors"
-        >
-          <span>View all eligible stays</span>
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {RESIDENT_OFFERS.map((offer) => {
-          const Icon = offer.icon;
-          return (
-            <Link
-              key={offer.title}
-              href={offer.href}
-              className={`group relative overflow-hidden rounded-2xl bg-gradient-to-br ${offer.gradient} p-6 text-white shadow-md transition-all hover:shadow-xl hover:-translate-y-0.5`}
-            >
-              <div className="pointer-events-none absolute -right-8 -bottom-8 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
-              <div className="relative z-10 flex flex-col h-full justify-between gap-5">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase backdrop-blur-sm">
-                      <Icon className="h-3.5 w-3.5" />
-                      {offer.badge}
-                    </span>
-                    <span className="text-xs font-semibold text-white/90 bg-black/20 px-2.5 py-1 rounded-full">
-                      {offer.highlight}
-                    </span>
-                  </div>
-                  <h3 className="text-lg font-bold tracking-tight">
-                    {offer.title}
-                  </h3>
-                  <p className="text-sm text-white/85 leading-relaxed">
-                    {offer.subtitle}
-                  </p>
-                </div>
-
-                <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-white">
-                  <span>Explore stays</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </div>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-    </Container>
-  );
-}
 
 export function HomeValueProps() {
   return (

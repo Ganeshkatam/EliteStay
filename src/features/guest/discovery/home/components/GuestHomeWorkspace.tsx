@@ -7,9 +7,9 @@ import { PopularLocations } from '@/features/guest/discovery/home/components/Pop
 import {
   HomeHostBanner,
   HomeHowItWorks,
-  HomeOffersSection,
   HomeValueProps,
 } from '@/features/guest/discovery/home/components/HomeMarketingSections';
+import { HomeOffersSection } from '@/features/guest/discovery/home/components/HomeOffersSection';
 import { Container } from '@/components/layout/Container';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ListingCardSkeleton } from '@/components/ui/listing-card-skeleton';
