@@ -22,8 +22,24 @@ export default async function AuthLayout({
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#1b1142] via-[#402282] to-[#6d28d9] p-4 sm:p-6 lg:h-[100dvh] lg:p-10">
-      {/* Crisp Angular Geometrical Background Planes */}
+    <div
+      className="relative flex min-h-screen items-center justify-center overflow-hidden p-4 sm:p-6 lg:h-[100dvh] lg:p-10"
+      style={{
+        background:
+          'linear-gradient(125deg, #1b103b 0%, #37206d 32%, #633eb5 64%, #b69ef3 88%, #eae3fd 100%)',
+      }}
+    >
+      {/* Ambient radial glow for atmospheric depth behind branding & building */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-1/3 h-[540px] w-[540px] rounded-full bg-violet-500/25 blur-[110px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[8%] top-[10%] h-[420px] w-[420px] rounded-full bg-purple-200/35 blur-[100px]"
+      />
+
+      {/* Layered 3D Geometrical Planes with Depth Shadows */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 900"
@@ -31,65 +47,115 @@ export default async function AuthLayout({
         className="pointer-events-none absolute inset-0 h-full w-full"
       >
         <defs>
-          <linearGradient id="geoPlaneMain" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#c4b5fd" stopOpacity="0.42" />
-            <stop offset="55%" stopColor="#8b5cf6" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#ddd6fe" stopOpacity="0.35" />
+          <linearGradient id="geoMidPlane" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#9f7aea" stopOpacity="0.62" />
+            <stop offset="52%" stopColor="#b794f4" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="#ede9fe" stopOpacity="0.72" />
+          </linearGradient>
+          <linearGradient id="geoFoldFacet" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#c4b5fd" stopOpacity="0.78" />
+            <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.32" />
           </linearGradient>
           <linearGradient
-            id="geoPlaneAccent"
+            id="geoRightLuminous"
+            x1="20%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
+            <stop offset="0%" stopColor="#f5f3ff" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#ffffff" stopOpacity="0.82" />
+          </linearGradient>
+          <linearGradient
+            id="geoBottomBeam"
             x1="0%"
             y1="0%"
             x2="100%"
             y2="100%"
           >
-            <stop offset="0%" stopColor="#e9d5ff" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#7c3aed" stopOpacity="0.06" />
+            <stop offset="0%" stopColor="#a78bfa" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#4c1d95" stopOpacity="0.06" />
           </linearGradient>
+          <filter
+            id="geoDepthShadow"
+            x="-15%"
+            y="-15%"
+            width="130%"
+            height="130%"
+          >
+            <feDropShadow
+              dx="-10"
+              dy="14"
+              stdDeviation="18"
+              floodColor="#1e1042"
+              floodOpacity="0.38"
+            />
+          </filter>
+          <filter
+            id="geoSoftShadow"
+            x="-15%"
+            y="-15%"
+            width="130%"
+            height="130%"
+          >
+            <feDropShadow
+              dx="-6"
+              dy="8"
+              stdDeviation="12"
+              floodColor="#2e1664"
+              floodOpacity="0.25"
+            />
+          </filter>
         </defs>
 
-        {/* Right-side large angular geometric facet */}
+        {/* Main sweeping diagonal plane behind the floating card */}
         <polygon
-          points="660,0 1440,0 1440,900 840,900 570,95"
-          fill="url(#geoPlaneMain)"
+          points="660,0 1440,0 1440,900 840,900 572,96"
+          fill="url(#geoMidPlane)"
+          filter="url(#geoDepthShadow)"
         />
-        {/* Secondary overlapping facet */}
+
+        {/* Folded top-center geometric notch creating 3D paper-plane depth */}
         <polygon
-          points="790,0 1440,0 1440,620 1120,900 695,210"
-          fill="url(#geoPlaneAccent)"
+          points="660,0 742,0 676,188 572,96"
+          fill="url(#geoFoldFacet)"
+          filter="url(#geoSoftShadow)"
         />
-        {/* Bottom-left diagonal light beam */}
+
+        {/* Far-right luminous lavender-white diagonal plane */}
         <polygon
-          points="0,585 410,900 0,900"
-          fill="#a78bfa"
-          fillOpacity="0.16"
+          points="1275,0 1440,0 1440,900 1160,900 1055,660"
+          fill="url(#geoRightLuminous)"
+          filter="url(#geoSoftShadow)"
         />
-        {/* Crisp geometric edge highlights */}
-        <line
-          x1="660"
-          y1="0"
-          x2="570"
-          y2="95"
-          stroke="#e9d5ff"
-          strokeOpacity="0.35"
+
+        {/* Bottom-left diagonal light beam framing the residence */}
+        <polygon points="0,570 430,900 0,900" fill="url(#geoBottomBeam)" />
+
+        {/* Crisp specular edge highlights */}
+        <polyline
+          points="660,0 572,96 676,188"
+          fill="none"
+          stroke="#ede9fe"
+          strokeOpacity="0.55"
           strokeWidth="1.5"
         />
         <line
-          x1="570"
-          y1="95"
+          x1="572"
+          y1="96"
           x2="840"
           y2="900"
-          stroke="#e9d5ff"
-          strokeOpacity="0.25"
+          stroke="#ddd6fe"
+          strokeOpacity="0.35"
           strokeWidth="1.5"
         />
         <line
           x1="0"
-          y1="585"
-          x2="410"
+          y1="570"
+          x2="430"
           y2="900"
-          stroke="#ddd6fe"
-          strokeOpacity="0.35"
+          stroke="#e9d5ff"
+          strokeOpacity="0.55"
           strokeWidth="1.5"
         />
       </svg>
@@ -99,9 +165,9 @@ export default async function AuthLayout({
         className="pointer-events-none absolute bottom-0 left-0 hidden h-[44%] w-[48%] lg:block"
         style={{
           maskImage:
-            'linear-gradient(24deg, black 44%, rgba(0,0,0,0.65) 62%, transparent 82%)',
+            'linear-gradient(24deg, black 44%, rgba(0,0,0,0.68) 62%, transparent 82%)',
           WebkitMaskImage:
-            'linear-gradient(24deg, black 44%, rgba(0,0,0,0.65) 62%, transparent 82%)',
+            'linear-gradient(24deg, black 44%, rgba(0,0,0,0.68) 62%, transparent 82%)',
         }}
       >
         <Image
@@ -119,18 +185,18 @@ export default async function AuthLayout({
         {/* Left Branding Panel */}
         <aside className="hidden lg:flex lg:col-span-6 flex-col items-start self-start pt-4 xl:pt-6 pb-48 xl:pb-56 text-white space-y-6 pr-4">
           <Link href="/" className="inline-flex items-center gap-2.5 w-fit">
-            <Home className="h-6 w-6 text-white" />
-            <span className="text-xl font-bold tracking-tight text-white">
+            <Home className="h-6 w-6 text-white drop-shadow-sm" />
+            <span className="text-xl font-bold tracking-tight text-white drop-shadow-sm">
               EliteStay
             </span>
           </Link>
 
           <div className="space-y-4 pt-2">
-            <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-medium text-violet-100 backdrop-blur-sm">
+            <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-medium text-violet-100 shadow-sm shadow-indigo-950/25 backdrop-blur-md">
               India&apos;s Long-Term Stay Platform
             </span>
 
-            <h1 className="text-4xl xl:text-[46px] font-bold tracking-tight leading-[1.12] text-white">
+            <h1 className="text-4xl xl:text-[46px] font-bold tracking-tight leading-[1.12] text-white drop-shadow-[0_2px_12px_rgba(18,9,45,0.35)]">
               Discover your
               <br />
               <span className="text-violet-200">EliteStay</span> home
@@ -142,15 +208,15 @@ export default async function AuthLayout({
             </p>
           </div>
 
-          {/* 3 Horizontal Feature Badges with vertical dividers */}
+          {/* 3 Horizontal Feature Badges with vertical dividers & depth */}
           <div className="flex items-center gap-5 pt-2">
             {AUTH_FEATURES.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <Fragment key={item.label}>
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/10 backdrop-blur-sm">
-                      <Icon className="h-4 w-4 text-violet-100" />
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/12 shadow-md shadow-indigo-950/25 backdrop-blur-md">
+                      <Icon className="h-4 w-4 text-violet-50" />
                     </span>
                     <span className="whitespace-pre-line text-xs font-semibold leading-tight text-violet-50">
                       {item.label}
@@ -168,9 +234,9 @@ export default async function AuthLayout({
           </div>
         </aside>
 
-        {/* Right Floating White Card */}
+        {/* Right Floating White Card with elevated multi-layer depth */}
         <main className="lg:col-span-6 w-full max-w-md mx-auto">
-          <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-2xl shadow-violet-950/40 ring-1 ring-white/20 max-h-[calc(100dvh-2rem)] overflow-y-auto">
+          <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-[0_28px_70px_-15px_rgba(38,17,84,0.42),0_10px_28px_-10px_rgba(88,43,178,0.25)] ring-1 ring-white/70 max-h-[calc(100dvh-2rem)] overflow-y-auto">
             {children}
           </div>
         </main>
