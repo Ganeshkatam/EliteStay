@@ -241,11 +241,34 @@ a {
   }
 }
 
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #f1f5f9;
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.6s infinite;
+}
+
 /* Respect Reduced Motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .motion-layout,
   .motion-opacity,
   .motion-transform {
     transition-duration: 0ms !important;
+  }
+  .skeleton-shimmer::after {
+    animation: none !important;
   }
 }

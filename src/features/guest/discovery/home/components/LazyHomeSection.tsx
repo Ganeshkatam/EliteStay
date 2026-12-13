@@ -6,6 +6,7 @@ import { HomeSectionConfig } from '../config/sections';
 import { ListingCardData } from '@/features/listings/types';
 import { ListingCard } from '@/features/guest/discovery/shared/components/ListingCard';
 import { Container } from '@/components/layout/Container';
+import { ListingCardSkeleton } from '@/components/ui/listing-card-skeleton';
 
 interface LazyHomeSectionProps {
   config: HomeSectionConfig;
@@ -132,12 +133,12 @@ export function LazyHomeSection({ config }: LazyHomeSectionProps) {
         </div>
 
         {isLoading ? (
-          // Skeleton placeholder while waiting for intentional scroll or data
+          // Shimmer card skeleton matching hydrated card dimensions
           <div className="flex overflow-hidden gap-6 pb-6 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-            {[1, 2, 3, 4].map((idx) => (
-              <div
+            {[1, 2, 3, 4, 5].map((idx) => (
+              <ListingCardSkeleton
                 key={idx}
-                className="shrink-0 w-[70vw] sm:w-[240px] md:w-[220px] lg:w-[200px] aspect-square rounded-2xl bg-gray-100 animate-pulse border border-gray-100"
+                className="shrink-0 w-[70vw] sm:w-[240px] md:w-[220px] lg:w-[200px]"
               />
             ))}
           </div>

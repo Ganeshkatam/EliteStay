@@ -5,6 +5,8 @@ import { HomeSection } from '@/features/guest/discovery/home/components/HomeSect
 import { Categories } from '@/features/guest/discovery/home/components/Categories';
 import { PopularLocations } from '@/features/guest/discovery/home/components/PopularLocations';
 import { Container } from '@/components/layout/Container';
+import { Skeleton } from '@/components/ui/skeleton';
+import { ListingCardSkeleton } from '@/components/ui/listing-card-skeleton';
 import { GuestHomeSnapshot } from '../types/home-snapshot.types';
 
 interface GuestHomeWorkspaceProps {
@@ -14,13 +16,16 @@ interface GuestHomeWorkspaceProps {
 function CategoriesSkeleton() {
   return (
     <Container className="py-2">
-      <div className="h-6 w-48 bg-gray-100 rounded-lg mb-4 animate-pulse" />
+      <Skeleton className="h-6 w-48 rounded-lg mb-4" />
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
         {Array.from({ length: 6 }).map((_, i) => (
           <div
             key={i}
-            className="h-[120px] rounded-2xl bg-gray-100 animate-pulse border border-gray-100"
-          />
+            className="h-[116px] rounded-2xl border border-slate-200/70 bg-white p-4 flex flex-col justify-between"
+          >
+            <Skeleton className="h-9 w-9 rounded-xl" />
+            <Skeleton className="h-4 w-20 rounded-md" />
+          </div>
         ))}
       </div>
     </Container>
@@ -30,12 +35,15 @@ function CategoriesSkeleton() {
 function SectionSkeleton() {
   return (
     <Container className="py-2">
-      <div className="h-6 w-56 bg-gray-100 rounded-lg mb-4 animate-pulse" />
+      <div className="flex items-center justify-between mb-4">
+        <Skeleton className="h-6 w-56 rounded-lg" />
+        <Skeleton className="h-4 w-16 rounded-md" />
+      </div>
       <div className="flex overflow-hidden gap-6 pb-6 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div
+        {Array.from({ length: 5 }).map((_, i) => (
+          <ListingCardSkeleton
             key={i}
-            className="shrink-0 w-[70vw] sm:w-[240px] md:w-[220px] lg:w-[200px] aspect-square rounded-2xl bg-gray-100 animate-pulse border border-gray-100"
+            className="shrink-0 w-[70vw] sm:w-[240px] md:w-[220px] lg:w-[200px]"
           />
         ))}
       </div>
@@ -46,13 +54,16 @@ function SectionSkeleton() {
 function LocationsSkeleton() {
   return (
     <Container className="py-2">
-      <div className="h-6 w-44 bg-gray-100 rounded-lg mb-4 animate-pulse" />
+      <Skeleton className="h-6 w-44 rounded-lg mb-4" />
       <div className="flex gap-4 sm:gap-6 overflow-hidden pb-4">
         {Array.from({ length: 6 }).map((_, i) => (
           <div
             key={i}
-            className="flex-shrink-0 w-[160px] sm:w-[200px] aspect-[4/3] rounded-2xl bg-gray-100 animate-pulse"
-          />
+            className="flex-shrink-0 w-[160px] sm:w-[200px] space-y-2"
+          >
+            <Skeleton className="w-full aspect-[4/3] rounded-2xl" />
+            <Skeleton className="h-4 w-24 rounded-md" />
+          </div>
         ))}
       </div>
     </Container>

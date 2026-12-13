@@ -13,10 +13,10 @@ export function ResultsPane() {
 
   return (
     <div className="relative flex flex-col w-full h-full min-h-0">
-      {/* Top Animated Progress Bar on Active Search */}
+      {/* Subtle Top Indeterminate Progress Bar on Active Search */}
       {isSearching && (
-        <div className="absolute top-0 left-0 right-0 h-1 z-30 overflow-hidden bg-blue-50/50">
-          <div className="h-full w-full bg-gradient-to-r from-blue-500 via-indigo-600 to-blue-500 animate-[pulse_1s_ease-in-out_infinite]" />
+        <div className="absolute top-0 left-0 right-0 h-0.5 z-30 overflow-hidden bg-slate-100">
+          <div className="h-full w-1/3 bg-slate-900 rounded-full animate-[shimmer_1.1s_infinite]" />
         </div>
       )}
 

@@ -72,11 +72,16 @@ export function LocationMap({ latitude, longitude, city }: LocationMapProps) {
 
       <div
         ref={mapContainer}
-        className="w-full h-[400px] rounded-2xl bg-gray-100 overflow-hidden"
+        className="w-full h-[400px] rounded-2xl bg-slate-100 overflow-hidden relative"
       >
         {!isVisible && (
-          <div className="w-full h-full flex items-center justify-center text-gray-400">
-            Loading map...
+          <div className="skeleton-shimmer w-full h-full flex flex-col items-center justify-center gap-2 text-slate-400">
+            <div className="h-10 w-10 rounded-full bg-white/80 shadow-sm flex items-center justify-center">
+              <div className="h-3 w-3 rounded-full bg-slate-300" />
+            </div>
+            <span className="text-xs font-medium text-slate-500">
+              Loading map...
+            </span>
           </div>
         )}
       </div>

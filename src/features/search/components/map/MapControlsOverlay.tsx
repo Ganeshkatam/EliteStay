@@ -23,9 +23,9 @@ export function MapControlsOverlay({
     <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 pointer-events-none w-full max-w-xs px-4">
       {/* 1. Map Loading State Indicator */}
       {isSearching && (
-        <div className="pointer-events-auto bg-slate-900/90 backdrop-blur-md text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-lg border border-slate-700/80 flex items-center gap-2 animate-in fade-in zoom-in-95 duration-200">
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-400" />
-          <span>Searching map area...</span>
+        <div className="pointer-events-auto bg-white/95 backdrop-blur-md text-slate-700 text-xs font-semibold px-4 py-2 rounded-full shadow-lg border border-slate-200/80 flex items-center gap-2 animate-in fade-in duration-150">
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-slate-900" />
+          <span>Updating map...</span>
         </div>
       )}
 
