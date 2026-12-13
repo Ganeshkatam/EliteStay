@@ -1,11 +1,54 @@
 import Redis from 'ioredis';
 import type { CacheProvider } from './cache-provider';
 
+const LOCAL_REDIS_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
+
+export function validateRedisTlsUrl(url: string): {
+  parsed: URL;
+  isLocal: boolean;
+} {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw new Error('[Redis] Invalid REDIS_URL format.');
+  }
+
+  if (parsed.protocol !== 'rediss:' && parsed.protocol !== 'redis:') {
+    throw new Error(
+      `[Redis] Unsupported protocol "${parsed.protocol}". Expected rediss://.`
+    );
+  }
+
+  const isLocal = LOCAL_REDIS_HOSTS.has(parsed.hostname.toLowerCase());
+  const isProd = process.env.NODE_ENV === 'production';
+
+  if (parsed.protocol !== 'rediss:' && (isProd || !isLocal)) {
+    throw new Error(
+      '[Redis] TLS is required for cache connections: REDIS_URL must use rediss://.'
+    );
+  }
+
+  return { parsed, isLocal };
+}
+
 export class IoRedisProvider implements CacheProvider {
   private readonly client: Redis;
 
   constructor(url: string) {
+    const { parsed } = validateRedisTlsUrl(url);
+    const useTls = parsed.protocol === 'rediss:';
+
     this.client = new Redis(url, {
+      ...(useTls
+        ? {
+            tls: {
+              minVersion: 'TLSv1.2',
+              rejectUnauthorized: true,
+              servername: parsed.hostname,
+            },
+          }
+        : {}),
       maxRetriesPerRequest: 1,
       enableOfflineQueue: true,
       connectTimeout: 5000,

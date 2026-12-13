@@ -31,9 +31,15 @@ function resolveUpstashEnv(): RedisEnv | null {
     return null;
   }
 
-  // Basic validation
+  // Enforce HTTPS (TLS) for Upstash REST cache endpoint
   try {
-    new URL(url);
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:') {
+      console.warn(
+        '[Redis] UPSTASH_REDIS_REST_URL must use https:// (TLS). Falling back to MemoryProvider.'
+      );
+      return null;
+    }
   } catch {
     console.warn(
       '[Redis] UPSTASH_REDIS_REST_URL is not a valid URL. Falling back to MemoryProvider.'
