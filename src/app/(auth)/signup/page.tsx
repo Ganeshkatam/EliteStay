@@ -12,7 +12,7 @@ import {
 } from '@/features/auth/schemas/auth-schemas';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { User, Mail, Lock, Eye, EyeOff, Check } from 'lucide-react';
+import { ArrowRight, User, Mail, Lock, Eye, EyeOff, Check } from 'lucide-react';
 import { OAuthButton } from '@/features/auth/components/OAuthButton';
 import { OAuthDivider } from '@/features/auth/components/OAuthDivider';
 
@@ -41,9 +41,8 @@ function SignupForm() {
   const hasLetterAndNumber =
     /[A-Za-z]/.test(passwordValue) && /\d/.test(passwordValue);
 
-  let headline = 'Get started with EliteStay';
-  let subheadline =
-    'Create your account and start your journey to better stays.';
+  let headline = 'Create an account';
+  let subheadline = 'Join EliteStay and start your stay journey.';
 
   if (reason === 'booking') {
     headline = 'Create an account to book';
@@ -177,31 +176,31 @@ function SignupForm() {
           )}
 
           {/* Live password requirements */}
-          <div className="pt-1 space-y-1">
-            <div className="flex items-center gap-2 text-xs">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 rounded-xl bg-violet-50/90 px-3.5 py-2">
+            <div className="flex items-center gap-1.5 text-xs">
               <Check
                 className={`h-3.5 w-3.5 shrink-0 transition-colors ${
-                  hasMinLength ? 'text-emerald-600' : 'text-slate-300'
+                  hasMinLength ? 'text-emerald-600' : 'text-slate-400'
                 }`}
               />
               <span
                 className={
-                  hasMinLength ? 'text-slate-700 font-medium' : 'text-slate-500'
+                  hasMinLength ? 'text-slate-800 font-medium' : 'text-slate-500'
                 }
               >
                 At least 8 characters
               </span>
             </div>
-            <div className="flex items-center gap-2 text-xs">
+            <div className="flex items-center gap-1.5 text-xs">
               <Check
                 className={`h-3.5 w-3.5 shrink-0 transition-colors ${
-                  hasLetterAndNumber ? 'text-emerald-600' : 'text-slate-300'
+                  hasLetterAndNumber ? 'text-emerald-600' : 'text-slate-400'
                 }`}
               />
               <span
                 className={
                   hasLetterAndNumber
-                    ? 'text-slate-700 font-medium'
+                    ? 'text-slate-800 font-medium'
                     : 'text-slate-500'
                 }
               >
@@ -214,9 +213,16 @@ function SignupForm() {
         <Button
           type="submit"
           disabled={isLoading}
-          className="h-11 w-full rounded-xl bg-violet-600 text-sm font-semibold text-white shadow-sm hover:bg-violet-700 focus-visible:ring-violet-500 transition-colors"
+          className="h-11 w-full rounded-full bg-gradient-to-r from-violet-600 to-purple-600 text-sm font-semibold text-white shadow-md shadow-violet-600/20 hover:from-violet-700 hover:to-purple-700 focus-visible:ring-violet-500 transition-all"
         >
-          {isLoading ? 'Creating account...' : 'Create account'}
+          {isLoading ? (
+            'Creating account...'
+          ) : (
+            <span className="inline-flex items-center gap-1.5">
+              <span>Create account</span>
+              <ArrowRight className="h-4 w-4" />
+            </span>
+          )}
         </Button>
       </form>
 
