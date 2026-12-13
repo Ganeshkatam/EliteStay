@@ -174,23 +174,15 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           />
         </svg>
 
-        {/* Bottom-left warm residence showcase */}
-        <div
-          className="pointer-events-none absolute bottom-0 left-0 hidden h-[44%] w-[48%] lg:block"
-          style={{
-            maskImage:
-              'linear-gradient(24deg, black 44%, rgba(0,0,0,0.68) 62%, transparent 82%)',
-            WebkitMaskImage:
-              'linear-gradient(24deg, black 44%, rgba(0,0,0,0.68) 62%, transparent 82%)',
-          }}
-        >
+        {/* Bottom-left architectural residence cutout */}
+        <div className="pointer-events-none absolute bottom-0 left-0 hidden h-[46%] w-[46%] lg:block">
           <Image
-            src="/images/hero-residence.jpg"
+            src="/signupbuilding.png"
             alt="EliteStay curated residence"
             fill
             priority
-            sizes="48vw"
-            className="object-cover object-bottom brightness-95 contrast-105"
+            sizes="46vw"
+            className="object-contain object-left-bottom drop-shadow-[0_24px_48px_rgba(18,8,45,0.45)]"
           />
         </div>
 
