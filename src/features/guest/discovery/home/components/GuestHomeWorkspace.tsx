@@ -7,6 +7,7 @@ import { PopularLocations } from '@/features/guest/discovery/home/components/Pop
 import {
   HomeHostBanner,
   HomeHowItWorks,
+  HomeOffersSection,
   HomeValueProps,
 } from '@/features/guest/discovery/home/components/HomeMarketingSections';
 import { Container } from '@/components/layout/Container';
@@ -98,6 +99,8 @@ export function GuestHomeWorkspace({ viewModel }: GuestHomeWorkspaceProps) {
       </Suspense>
 
       <HomeValueProps />
+
+      <HomeOffersSection />
 
       {/* All sections render from the single composite read model */}
       {homepageConfig.map((config) => (

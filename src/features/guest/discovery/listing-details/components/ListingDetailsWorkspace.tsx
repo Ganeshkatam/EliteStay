@@ -118,14 +118,15 @@ export function ListingDetailsWorkspace({
                     d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                   ></path>
                 </svg>
-                Available From:{' '}
-                {new Date(
-                  listing.availability.availableFrom
-                ).toLocaleDateString('en-IN', {
-                  day: 'numeric',
-                  month: 'short',
-                  year: 'numeric',
-                })}
+                {listing.availability?.availableFrom
+                  ? `Available From: ${new Date(
+                      listing.availability.availableFrom
+                    ).toLocaleDateString('en-IN', {
+                      day: 'numeric',
+                      month: 'short',
+                      year: 'numeric',
+                    })}`
+                  : 'Available Immediately'}
               </div>
             </div>
             <div className="relative h-14 w-14 overflow-hidden rounded-full bg-slate-200 shrink-0 shadow-sm border border-slate-100">
@@ -247,7 +248,9 @@ export function ListingDetailsWorkspace({
                 / {listing.pricing.billingPeriod.toLowerCase()}
               </span>
             </div>
-            <p className="truncate text-xs text-gray-500">You won&apos;t be charged yet</p>
+            <p className="truncate text-xs text-gray-500">
+              You won&apos;t be charged yet
+            </p>
           </div>
           <a
             href={`/reserve/${listing.publicId}`}
