@@ -8,6 +8,7 @@ import {
   ChevronRight,
   GraduationCap,
   Percent,
+  Sparkles,
   Tag,
 } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
@@ -15,34 +16,40 @@ import { cn } from '@/lib/utils';
 
 const RESIDENT_OFFERS = [
   {
-    badge: 'CO-LIVING PERK',
+    badge: 'Co-Living Privilege',
     icon: Tag,
-    title: 'Zero Deposit on Select Studios',
+    title: 'Zero Security Deposit on Select Studios',
     subtitle:
-      'Move in without heavy upfront security deposits on verified co-living suites.',
+      'Move into verified designer co-living suites without heavy upfront deposits.',
     highlight: 'Save up to ₹30,000',
     href: '/s?accommodation_type_name=Co-living',
-    gradient: 'from-indigo-600 via-indigo-700 to-blue-800',
+    accentGlow: 'bg-indigo-500/20',
+    accentBadge: 'border-indigo-400/30 bg-indigo-500/15 text-indigo-200',
+    highlightBadge: 'border-amber-400/30 bg-amber-400/10 text-amber-200',
   },
   {
-    badge: 'STUDENT SPECIAL',
+    badge: 'Scholar Benefit',
     icon: GraduationCap,
-    title: '10% Off First Month Stay',
+    title: '10% Off Your First Month Stay',
     subtitle:
-      'Exclusive move-in savings for university & coaching students across active cities.',
+      'Exclusive move-in savings for verified university & coaching residents.',
     highlight: 'Code: CAMPUS10',
     href: '/s?accommodation_type_name=Hostel',
-    gradient: 'from-emerald-600 via-emerald-700 to-teal-800',
+    accentGlow: 'bg-emerald-500/20',
+    accentBadge: 'border-emerald-400/30 bg-emerald-500/15 text-emerald-200',
+    highlightBadge: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-200',
   },
   {
-    badge: '6+ MONTH LEASE',
+    badge: 'Long-Stay Guarantee',
     icon: Percent,
-    title: 'Locked-In Monthly Pricing',
+    title: 'Locked-In Monthly Pricing · 0% Brokerage',
     subtitle:
-      'Zero mid-lease rent hikes and priority maintenance on long-term residencies.',
+      'Guaranteed zero mid-lease rent hikes and priority support on 6+ month stays.',
     highlight: '0% Brokerage',
     href: '/s',
-    gradient: 'from-slate-800 via-slate-900 to-slate-950',
+    accentGlow: 'bg-amber-500/15',
+    accentBadge: 'border-amber-400/30 bg-amber-500/15 text-amber-200',
+    highlightBadge: 'border-white/20 bg-white/10 text-slate-100',
   },
 ] as const;
 
@@ -72,22 +79,41 @@ export function HomeOffersSection() {
       <div
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className={cn(
-          'relative overflow-hidden rounded-2xl bg-gradient-to-r text-white shadow-md transition-colors duration-500 px-5 py-5 sm:px-8 sm:py-6',
-          offer.gradient
-        )}
+        className="relative overflow-hidden rounded-2xl border border-slate-800/90 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white shadow-xl ring-1 ring-white/10 px-5 py-4 sm:px-8 sm:py-5"
       >
-        <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
+        {/* Subtle luxury ambient glow & fine top highlight */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/40 to-transparent" />
+        <div
+          className={cn(
+            'pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full blur-3xl transition-colors duration-700',
+            offer.accentGlow
+          )}
+        />
+        <div className="pointer-events-none absolute -left-20 -bottom-20 h-48 w-48 rounded-full bg-white/[0.03] blur-3xl" />
 
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          {/* Left: Badge, Title & Subtitle */}
+        <div
+          key={activeIndex}
+          className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 animate-in fade-in duration-300"
+        >
+          {/* Left: Offer Details */}
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold tracking-wider uppercase backdrop-blur-sm">
+              <span
+                className={cn(
+                  'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wider uppercase backdrop-blur-md',
+                  offer.accentBadge
+                )}
+              >
                 <Icon className="h-3 w-3" />
                 {offer.badge}
               </span>
-              <span className="rounded-full bg-black/25 px-2.5 py-0.5 text-[11px] font-semibold text-white/95">
+              <span
+                className={cn(
+                  'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold backdrop-blur-md',
+                  offer.highlightBadge
+                )}
+              >
+                <Sparkles className="h-2.5 w-2.5" />
                 {offer.highlight}
               </span>
             </div>
@@ -95,19 +121,19 @@ export function HomeOffersSection() {
             <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white">
               {offer.title}
             </h2>
-            <p className="text-xs sm:text-sm text-white/85 leading-snug">
+            <p className="text-xs sm:text-sm text-slate-300/90 leading-snug">
               {offer.subtitle}
             </p>
           </div>
 
-          {/* Right: CTA + Compact Carousel Controls */}
+          {/* Right: CTA + Glass Controls */}
           <div className="flex items-center justify-between md:justify-end gap-3 shrink-0">
             <Link
               href={offer.href}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-slate-950 shadow-sm transition-all hover:bg-slate-100 active:scale-95"
+              className="group inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-slate-950 shadow-lg shadow-black/20 transition-all hover:bg-amber-50 active:scale-95"
             >
               <span>Claim Offer</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </Link>
 
             <div className="flex items-center gap-1.5">
@@ -115,7 +141,7 @@ export function HomeOffersSection() {
                 type="button"
                 onClick={prev}
                 aria-label="Previous offer"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 backdrop-blur-sm transition-all hover:bg-white/15 hover:text-white"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -123,7 +149,7 @@ export function HomeOffersSection() {
                 type="button"
                 onClick={next}
                 aria-label="Next offer"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 backdrop-blur-sm transition-all hover:bg-white/15 hover:text-white"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -132,21 +158,26 @@ export function HomeOffersSection() {
         </div>
 
         {/* Bottom Indicator Dots */}
-        <div className="relative z-10 mt-3.5 flex items-center gap-1.5">
-          {RESIDENT_OFFERS.map((item, idx) => (
-            <button
-              key={item.title}
-              type="button"
-              onClick={() => setActiveIndex(idx)}
-              aria-label={`Show offer ${idx + 1}: ${item.title}`}
-              className={cn(
-                'h-1.5 rounded-full transition-all',
-                idx === activeIndex
-                  ? 'w-5 bg-white'
-                  : 'w-1.5 bg-white/40 hover:bg-white/65'
-              )}
-            />
-          ))}
+        <div className="relative z-10 mt-3 flex items-center justify-between">
+          <div className="flex items-center gap-1.5">
+            {RESIDENT_OFFERS.map((item, idx) => (
+              <button
+                key={item.title}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`Show offer ${idx + 1}: ${item.title}`}
+                className={cn(
+                  'h-1.5 rounded-full transition-all duration-300',
+                  idx === activeIndex
+                    ? 'w-6 bg-amber-300'
+                    : 'w-1.5 bg-white/25 hover:bg-white/50'
+                )}
+              />
+            ))}
+          </div>
+          <span className="text-[11px] font-medium text-slate-400 tabular-nums">
+            {activeIndex + 1} / {RESIDENT_OFFERS.length}
+          </span>
         </div>
       </div>
     </Container>
