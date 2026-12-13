@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { BrowserCache } from '@/lib/cache/browser-cache';
-import { APP_VERSION } from '@/config/version';
 
 const CHECK_INTERVAL_MS = 3 * 60 * 1000; // Check every 3 minutes
 const MIN_CHECK_COOLDOWN_MS = 30 * 1000; // Throttle focus/visibility checks
@@ -32,12 +31,9 @@ export function useAppUpdate() {
   );
   const [isUpdating, setIsUpdating] = useState(false);
 
-  // If the client bundle already has a build-suffixed version (e.g. 1.0.0+abc1234),
-  // compare directly against it; otherwise anchor on the first server response.
-  const hasBuildSpecificClientVersion = APP_VERSION.includes('+');
-  const baselineVersionRef = useRef<string | null>(
-    hasBuildSpecificClientVersion ? APP_VERSION : null
-  );
+  // Anchor on the first /api/version response for the active tab so we only
+  // notify when a newer deployment lands while the user is on the site.
+  const baselineVersionRef = useRef<string | null>(null);
   const lastCheckAtRef = useRef<number>(0);
 
   useEffect(() => {
