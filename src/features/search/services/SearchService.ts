@@ -14,7 +14,6 @@ export class SearchService {
   static async search(filters: SearchFilters): Promise<SearchResult> {
     const searchVersion = await Cache.getSearchVersion();
 
-    // Build canonical search params for cache key (exclude pagination for cache sharing)
     const cacheParams: Record<string, unknown> = {
       city: filters.city,
       locality: filters.locality,
@@ -27,6 +26,12 @@ export class SearchService {
       billingPeriod: filters.billingPeriod,
       amenities: filters.amenities,
       availableFrom: filters.availableFrom,
+      minLat: filters.minLat,
+      maxLat: filters.maxLat,
+      minLng: filters.minLng,
+      maxLng: filters.maxLng,
+      centerLat: filters.centerLat,
+      centerLng: filters.centerLng,
       sort: filters.sort,
       page: filters.page,
       pageSize: filters.pageSize,

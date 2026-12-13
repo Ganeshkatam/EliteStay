@@ -1,9 +1,11 @@
 'use client';
 
 import { useSearchData } from '../../context/SearchProvider';
+import { useSearchUrl } from '../../hooks/useSearchUrl';
 
 export function SearchRecovery() {
-  const { recovery } = useSearchData();
+  const { recovery, filters } = useSearchData();
+  const { updateFilters, clearFilters, isPending } = useSearchUrl(filters);
 
   return (
     <div className="py-12 flex flex-col items-center justify-center text-center w-full max-w-xl mx-auto my-auto">
@@ -11,11 +13,14 @@ export function SearchRecovery() {
         We couldn&apos;t find any matches
       </h2>
       <p className="text-gray-600 mb-8 max-w-md">
-        Try adjusting your filters or searching in a different area.
+        No residences strictly match your current filters. Adjust your criteria
+        or explore an active city below.
       </p>
 
-      {/* Basic Recovery Actions */}
-      <div className="flex flex-col items-center gap-6 w-full">
+      {/* Recovery Actions */}
+      <div
+        className={`flex flex-col items-center gap-6 w-full ${isPending ? 'opacity-60 pointer-events-none' : ''}`}
+      >
         {recovery.actions.length > 0 && (
           <div className="flex flex-col items-center w-full">
             <h3 className="font-semibold text-gray-900 mb-3 text-center">
@@ -27,6 +32,8 @@ export function SearchRecovery() {
                 .map((action, idx) => (
                   <button
                     key={idx}
+                    type="button"
+                    onClick={() => clearFilters()}
                     className="px-4 py-2 border border-gray-300 rounded-full text-sm font-medium text-gray-700 hover:border-gray-900 transition-colors"
                   >
                     {action.title}
@@ -39,12 +46,25 @@ export function SearchRecovery() {
         {recovery.suggestedCities.length > 0 && (
           <div className="flex flex-col items-center w-full">
             <h3 className="font-semibold text-gray-900 mb-3 text-center">
-              Popular Cities
+              Active Cities
             </h3>
             <div className="flex flex-wrap justify-center gap-2">
               {recovery.suggestedCities.map((city) => (
                 <button
                   key={city}
+                  type="button"
+                  onClick={() =>
+                    updateFilters({
+                      city,
+                      locality: null,
+                      minLat: null,
+                      maxLat: null,
+                      minLng: null,
+                      maxLng: null,
+                      centerLat: null,
+                      centerLng: null,
+                    })
+                  }
                   className="px-4 py-2 bg-gray-100 rounded-full text-sm font-medium text-gray-800 hover:bg-gray-200 transition-colors"
                 >
                   {city}

@@ -239,11 +239,44 @@ export interface SearchResult {
 export async function searchListings(
   filters: SearchFilters
 ): Promise<SearchResult> {
+  const emptyResult: SearchResult = {
+    data: [],
+    total: 0,
+    page: filters.page,
+    pageSize: filters.pageSize,
+    totalPages: 0,
+  };
+
+  // Strict contradiction guards: never broaden invalid/contradictory ranges
+  if (
+    filters.minPrice != null &&
+    filters.maxPrice != null &&
+    filters.minPrice > filters.maxPrice
+  ) {
+    return emptyResult;
+  }
+
+  if (
+    (filters.minLat != null &&
+      filters.maxLat != null &&
+      filters.minLat > filters.maxLat) ||
+    (filters.minLng != null &&
+      filters.maxLng != null &&
+      filters.minLng > filters.maxLng)
+  ) {
+    return emptyResult;
+  }
+
   const supabase = await createClient();
 
   const accommodationTypeId = await resolveAccommodationTypeId(
     filters.accommodationType || null
   );
+
+  // Strict type filter: unknown accommodationType must yield 0 results, not all listings
+  if (filters.accommodationType && !accommodationTypeId) {
+    return emptyResult;
+  }
 
   const { data, error } = await supabase.rpc('search_listings', {
     p_city: filters.city,
