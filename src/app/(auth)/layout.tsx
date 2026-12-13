@@ -85,6 +85,31 @@ export default async function AuthLayout({
           <ShieldCheck className="h-4 w-4 text-emerald-400" />
           <span>Trusted by 10,000+ residents across India</span>
         </div>
+
+        {/* Geometric Middle Divider */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 100 1000"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-y-0 -right-px z-20 h-full w-14 xl:w-20"
+        >
+          <polygon
+            points="45,0 100,0 100,1000 10,1000 58,760 14,500 62,240"
+            fill="rgba(124, 58, 237, 0.22)"
+          />
+          <polygon
+            points="62,0 100,0 100,1000 28,1000 72,760 30,500 76,240"
+            fill="#ffffff"
+          />
+          <polyline
+            points="62,0 76,240 30,500 72,760 28,1000"
+            fill="none"
+            stroke="#8b5cf6"
+            strokeOpacity="0.45"
+            strokeWidth="2"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
       </aside>
 
       {/* Right Form Panel */}
