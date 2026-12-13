@@ -399,18 +399,6 @@ function LoginForm() {
   return (
     <>
       <div className="mb-6 flex flex-col items-center text-center">
-        <Link
-          href="/"
-          className="inline-flex flex-col items-center gap-1.5 mb-5"
-        >
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-violet-200 bg-violet-50 text-violet-600 shadow-xs">
-            <Home className="h-6 w-6" />
-          </span>
-          <span className="text-lg font-bold text-slate-900 tracking-tight">
-            EliteStay
-          </span>
-        </Link>
-
         <span className="inline-flex items-center rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold text-violet-700 mb-3">
           Welcome back
         </span>

@@ -12,7 +12,7 @@ import {
 } from '@/features/auth/schemas/auth-schemas';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Home, User, Mail, Lock, Eye, EyeOff, Check } from 'lucide-react';
+import { User, Mail, Lock, Eye, EyeOff, Check } from 'lucide-react';
 import { OAuthButton } from '@/features/auth/components/OAuthButton';
 import { OAuthDivider } from '@/features/auth/components/OAuthDivider';
 
@@ -69,16 +69,6 @@ function SignupForm() {
 
   return (
     <div className="space-y-6">
-      {/* Brand mark */}
-      <div className="flex flex-col items-center text-center space-y-2.5">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 border border-violet-100 text-violet-600 shadow-xs">
-          <Home className="h-5 w-5" />
-        </div>
-        <span className="text-lg font-bold tracking-tight text-slate-950 lg:hidden">
-          EliteStay
-        </span>
-      </div>
-
       {/* Header */}
       <div className="space-y-2 text-center lg:text-left">
         <div className="inline-flex items-center rounded-full bg-violet-100/90 px-3 py-1 text-xs font-semibold text-violet-700">
