@@ -179,19 +179,19 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           {/* Luminous lavender & warm amber rim backlight */}
           <div
             aria-hidden="true"
-            className="absolute -inset-x-10 -top-12 bottom-0 rounded-full bg-[radial-gradient(ellipse_at_45%_62%,rgba(233,213,255,0.72)_0%,rgba(167,139,250,0.36)_40%,transparent_72%)] blur-2xl"
+            className="absolute -left-14 -right-8 top-6 -bottom-10 rounded-full bg-[radial-gradient(ellipse_at_44%_62%,rgba(233,213,255,0.62)_0%,rgba(167,139,250,0.3)_44%,transparent_74%)] blur-3xl"
           />
           <div
             aria-hidden="true"
-            className="absolute left-[18%] top-[12%] h-[65%] w-[65%] rounded-full bg-[radial-gradient(circle,rgba(253,186,116,0.28)_0%,rgba(196,181,253,0.16)_48%,transparent_75%)] blur-2xl"
+            className="absolute left-[14%] top-[28%] h-[62%] w-[68%] rounded-full bg-[radial-gradient(circle,rgba(253,186,116,0.34)_0%,rgba(196,181,253,0.18)_46%,transparent_74%)] blur-2xl"
           />
           <Image
             src="/signupbuilding.png"
             alt="EliteStay curated residence"
             fill
             priority
-            sizes="46vw"
-            className="relative z-10 object-contain object-left-bottom drop-shadow-[0_24px_48px_rgba(18,8,45,0.45)]"
+            sizes="48vw"
+            className="relative z-10 object-contain object-left-bottom translate-y-[18%] -translate-x-[3%] scale-[1.04] drop-shadow-[0_24px_48px_rgba(18,8,45,0.45)]"
           />
         </div>
 
