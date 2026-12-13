@@ -7,6 +7,7 @@ import { ListingCardData } from '@/features/listings/types';
 import { ListingCard } from '@/features/guest/discovery/shared/components/ListingCard';
 import { Container } from '@/components/layout/Container';
 import { ListingCardSkeleton } from '@/components/ui/listing-card-skeleton';
+import { BrowserCache } from '@/lib/cache/browser-cache';
 
 interface LazyHomeSectionProps {
   config: HomeSectionConfig;
@@ -82,17 +83,34 @@ export function LazyHomeSection({ config }: LazyHomeSectionProps) {
     };
   }, [shouldLoad]);
 
-  // Fetch listings once section is triggered by deliberate/slow scroll
+  // Fetch listings with browser SWR cache once section is triggered
   useEffect(() => {
     if (!shouldLoad || listings !== null) return;
 
     let isMounted = true;
+    const cacheKey = `home-section:${config.id}`;
 
-    fetch(`/api/home/sections?id=${encodeURIComponent(config.id)}`)
-      .then((res) => res.json())
-      .then((data) => {
+    BrowserCache.fetchSWR<ListingCardData[]>(
+      cacheKey,
+      async () => {
+        const res = await fetch(
+          `/api/home/sections?id=${encodeURIComponent(config.id)}`
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        return data.listings || [];
+      },
+      {
+        ttlMs: 2 * 60 * 1000,
+        swrMs: 10 * 60 * 1000,
+        onRevalidate: (fresh) => {
+          if (isMounted) setListings(fresh);
+        },
+      }
+    )
+      .then((resolved) => {
         if (isMounted) {
-          setListings(data.listings || []);
+          setListings(resolved);
         }
       })
       .catch((err) => {

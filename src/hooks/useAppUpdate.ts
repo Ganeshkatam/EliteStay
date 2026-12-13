@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { BrowserCache } from '@/lib/cache/browser-cache';
 
 const CHECK_INTERVAL_MS = 3 * 60 * 1000; // Check every 3 minutes
 
@@ -69,6 +70,7 @@ export function useAppUpdate() {
   }, []);
 
   const applyUpdate = useCallback(() => {
+    BrowserCache.clear();
     window.location.reload();
   }, []);
 

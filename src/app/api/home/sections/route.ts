@@ -17,7 +17,14 @@ export async function GET(request: Request) {
 
   try {
     const listings = await getSectionListings(config);
-    return NextResponse.json({ listings });
+    return NextResponse.json(
+      { listings },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+        },
+      }
+    );
   } catch (error) {
     console.error(`Failed to load section ${sectionId}:`, error);
     return NextResponse.json({ listings: [] }, { status: 500 });
