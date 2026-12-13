@@ -55,12 +55,16 @@ export default async function AuthLayout({
         </div>
 
         {/* Center Value Proposition */}
-        <div className="relative z-10 space-y-6 my-auto py-8">
-          <h1 className="text-3xl xl:text-4xl font-bold tracking-tight leading-[1.18] text-white">
-            Find. Book. Stay.
-            <br />
-            All in one place.
-          </h1>
+        <div className="relative z-10 space-y-6 my-auto py-8 pr-10">
+          <div className="space-y-3">
+            <h1 className="text-3xl xl:text-4xl font-bold tracking-tight leading-[1.15] text-white">
+              Find. Book. Stay.
+            </h1>
+            <p className="text-sm xl:text-base text-slate-200/90 max-w-xs leading-relaxed">
+              Premium stays for modern residents and travelers.
+            </p>
+            <div className="h-0.5 w-10 rounded-full bg-violet-400/90" />
+          </div>
 
           <ul className="space-y-3.5">
             {AUTH_HIGHLIGHTS.map((item) => {
@@ -89,25 +93,34 @@ export default async function AuthLayout({
         {/* Geometric Middle Divider */}
         <svg
           aria-hidden="true"
-          viewBox="0 0 100 1000"
+          viewBox="0 0 140 1000"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-y-0 -right-px z-20 h-full w-14 xl:w-20"
+          className="pointer-events-none absolute inset-y-0 -right-px z-20 h-full w-28 xl:w-36"
         >
+          {/* Outer violet geometric wash */}
           <polygon
-            points="45,0 100,0 100,1000 10,1000 58,760 14,500 62,240"
-            fill="rgba(124, 58, 237, 0.22)"
+            points="0,0 140,0 140,1000 8,1000 62,500"
+            fill="rgba(124, 58, 237, 0.42)"
           />
+          {/* Top-left bright lavender facet */}
           <polygon
-            points="62,0 100,0 100,1000 28,1000 72,760 30,500 76,240"
+            points="38,0 120,0 82,250 18,500 54,200"
+            fill="rgba(167, 139, 250, 0.55)"
+          />
+          {/* Bottom-left violet facet */}
+          <polygon
+            points="18,500 84,760 96,1000 28,1000 56,790"
+            fill="rgba(139, 92, 246, 0.58)"
+          />
+          {/* Mid-edge deep violet shadow facet */}
+          <polygon
+            points="72,0 140,0 140,1000 64,1000 24,500"
+            fill="rgba(109, 40, 217, 0.45)"
+          />
+          {/* Crisp white geometric chevron cutout */}
+          <polygon
+            points="118,0 140,0 140,1000 94,1000 32,500"
             fill="#ffffff"
-          />
-          <polyline
-            points="62,0 76,240 30,500 72,760 28,1000"
-            fill="none"
-            stroke="#8b5cf6"
-            strokeOpacity="0.45"
-            strokeWidth="2"
-            vectorEffect="non-scaling-stroke"
           />
         </svg>
       </aside>
