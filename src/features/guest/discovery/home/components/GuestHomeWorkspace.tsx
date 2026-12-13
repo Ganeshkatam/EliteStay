@@ -4,6 +4,11 @@ import { HomeHero } from '@/features/guest/discovery/home/components/HomeHero';
 import { HomeSection } from '@/features/guest/discovery/home/components/HomeSection';
 import { Categories } from '@/features/guest/discovery/home/components/Categories';
 import { PopularLocations } from '@/features/guest/discovery/home/components/PopularLocations';
+import {
+  HomeHostBanner,
+  HomeHowItWorks,
+  HomeValueProps,
+} from '@/features/guest/discovery/home/components/HomeMarketingSections';
 import { Container } from '@/components/layout/Container';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ListingCardSkeleton } from '@/components/ui/listing-card-skeleton';
@@ -92,6 +97,8 @@ export function GuestHomeWorkspace({ viewModel }: GuestHomeWorkspaceProps) {
         <Categories categories={viewModel.categories} />
       </Suspense>
 
+      <HomeValueProps />
+
       {/* All sections render from the single composite read model */}
       {homepageConfig.map((config) => (
         <Suspense key={config.id} fallback={<SectionSkeleton />}>
@@ -99,9 +106,13 @@ export function GuestHomeWorkspace({ viewModel }: GuestHomeWorkspaceProps) {
         </Suspense>
       ))}
 
+      <HomeHowItWorks />
+
       <Suspense fallback={<LocationsSkeleton />}>
         <PopularLocations locations={viewModel.locations} />
       </Suspense>
+
+      <HomeHostBanner />
     </div>
   );
 }
