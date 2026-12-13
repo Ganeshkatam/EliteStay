@@ -24,6 +24,7 @@ const HOST_AND_ACCOUNT_LINKS = [
   { label: 'List Your Property', href: '/host/start' },
   { label: 'Host Dashboard', href: '/host' },
   { label: 'Resident Portal', href: '/resident' },
+  { label: 'Changelogs', href: '/changelogs' },
   { label: 'Log In', href: '/login' },
   { label: 'Create Account', href: '/signup' },
 ] as const;

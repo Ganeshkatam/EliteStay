@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import Link from 'next/link';
 import { useAppUpdate } from '@/hooks/useAppUpdate';
 import {
   Download,
@@ -10,7 +10,6 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 function formatDisplayVersion(rawVersion: string | null): string {
   if (!rawVersion) return 'Latest';
@@ -21,7 +20,6 @@ function formatDisplayVersion(rawVersion: string | null): string {
 export function AppUpdatePrompt() {
   const { updateAvailable, latestVersion, isUpdating, applyUpdate, dismiss } =
     useAppUpdate();
-  const [showNotes, setShowNotes] = useState(false);
 
   if (!updateAvailable) {
     return null;
@@ -73,14 +71,13 @@ export function AppUpdatePrompt() {
 
         {/* Right: Actions + Close */}
         <div className="flex items-center justify-end gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={() => setShowNotes((prev) => !prev)}
+          <Link
+            href="/changelogs"
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800 shadow-xs transition-all hover:bg-slate-50 hover:border-slate-300 active:scale-95"
           >
             <span>What&apos;s new</span>
             <ExternalLink className="h-3.5 w-3.5 text-slate-600" />
-          </button>
+          </Link>
 
           <button
             type="button"
@@ -106,22 +103,6 @@ export function AppUpdatePrompt() {
             <X className="h-4 w-4" />
           </button>
         </div>
-      </div>
-
-      {/* Expandable What's New Details */}
-      <div
-        className={cn(
-          'overflow-hidden transition-all duration-200',
-          showNotes
-            ? 'mt-3 pt-3 border-t border-violet-200/70 max-h-24'
-            : 'max-h-0'
-        )}
-      >
-        <p className="text-xs text-slate-600">
-          Latest build ({latestVersion ?? versionBadge}) includes updated
-          listing discovery, map rendering optimizations, and security
-          enhancements. Refreshing clears stale browser cache automatically.
-        </p>
       </div>
     </aside>
   );
