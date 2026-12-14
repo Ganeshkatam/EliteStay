@@ -11,6 +11,7 @@ import {
   Layers,
   ShieldCheck,
   Sparkles,
+  Users,
   Zap,
 } from 'lucide-react';
 
@@ -271,9 +272,9 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           fill
           priority
           sizes="49vw"
-          className="object-cover object-[68%_center]"
+          className="object-cover object-[58%_center]"
         />
-        {/* Curved pale-lavender editorial sweep over the left side of the photo */}
+        {/* Curved pale-lavender editorial sweep preserving broad visible bedroom area */}
         <svg
           aria-hidden="true"
           viewBox="0 0 600 900"
@@ -289,7 +290,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
               y2="45%"
             >
               <stop offset="0%" stopColor="#efe9fe" />
-              <stop offset="55%" stopColor="#f8f5ff" />
+              <stop offset="58%" stopColor="#f8f5ff" />
               <stop offset="100%" stopColor="#ffffff" stopOpacity="0.92" />
             </linearGradient>
             <filter
@@ -299,16 +300,16 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
               width="120%"
               height="120%"
             >
-              <feGaussianBlur stdDeviation="14" />
+              <feGaussianBlur stdDeviation="12" />
             </filter>
           </defs>
           <path
-            d="M0,0 L205,0 C285,135 355,260 335,355 C315,445 230,610 118,900 L0,900 Z"
+            d="M0,0 L180,0 C260,130 330,250 310,345 C290,435 210,605 105,900 L0,900 Z"
             fill="url(#editorialLavenderWash)"
             filter="url(#editorialSoftEdge)"
           />
           <path
-            d="M0,0 L185,0 C265,135 335,255 315,350 C295,440 215,605 102,900 L0,900 Z"
+            d="M0,0 L165,0 C245,130 315,250 295,345 C275,435 195,605 90,900 L0,900 Z"
             fill="url(#editorialLavenderWash)"
           />
         </svg>
@@ -356,25 +357,39 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           </ul>
         </div>
 
+        {/* Bottom Dark Translucent Trust Card */}
+        <div className="relative z-10 inline-flex w-fit min-w-[295px] items-center gap-3.5 rounded-2xl border border-white/20 bg-[#1e192b]/80 px-5 py-3.5 text-white shadow-xl backdrop-blur-md">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/25 text-violet-200">
+            <Users className="h-5 w-5" />
+          </span>
+          <span aria-hidden="true" className="h-8 w-px bg-white/25" />
+          <div className="leading-snug">
+            <div className="text-xs text-slate-300">Trusted by</div>
+            <div className="text-sm font-semibold text-white">
+              10,000+ residents across India
+            </div>
+          </div>
+        </div>
+
         {/* Sweeping Asymmetric Organic Bézier Curve Divider */}
         <svg
           aria-hidden="true"
           viewBox="0 0 180 1000"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-y-0 -right-px z-20 h-full w-36 xl:w-48"
+          className="pointer-events-none absolute inset-y-0 -right-px z-20 h-full w-40 xl:w-52"
         >
           {/* Consistent-width lavender contour hugging the curve */}
           <path
-            d="M12,0 C88,145 126,320 106,525 C86,725 36,880 0,1000 L180,1000 L180,0 Z"
-            fill="rgba(196, 181, 253, 0.78)"
+            d="M14,0 C94,140 134,315 112,520 C90,720 38,880 0,1000 L180,1000 L180,0 Z"
+            fill="rgba(196, 181, 253, 0.82)"
           />
           {/* Crisp white asymmetric organic curve */}
           <path
-            d="M34,0 C110,145 148,320 128,525 C108,725 58,880 22,1000 L180,1000 L180,0 Z"
+            d="M36,0 C116,140 156,315 134,520 C112,720 60,880 18,1000 L180,1000 L180,0 Z"
             fill="#ffffff"
           />
           <path
-            d="M34,0 C110,145 148,320 128,525 C108,725 58,880 22,1000"
+            d="M36,0 C116,140 156,315 134,520 C112,720 60,880 18,1000"
             fill="none"
             stroke="#a78bfa"
             strokeOpacity="0.45"
