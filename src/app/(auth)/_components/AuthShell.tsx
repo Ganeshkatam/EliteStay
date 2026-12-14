@@ -11,6 +11,7 @@ import {
   Layers,
   ShieldCheck,
   Sparkles,
+  Users,
   Zap,
 } from 'lucide-react';
 
@@ -307,23 +308,23 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
               <stop offset="100%" stopColor="#d8b4fe" />
             </linearGradient>
             <clipPath id="signinPanelClip" clipPathUnits="objectBoundingBox">
-              <path d="M 0,0 L 0.78,0 C 0.92,0.16 0.98,0.34 0.95,0.54 C 0.92,0.74 0.80,0.89 0.62,1 L 0,1 Z" />
+              <path d="M 0,0 L 0.79375,0 C 0.93125,0.16 0.99,0.34 0.95625,0.54 C 0.9225,0.74 0.79375,0.89 0.6125,1 L 0,1 Z" />
             </clipPath>
           </defs>
 
           {/* Base pale-lavender surface clipped to the organic curve */}
           <path
-            d="M 0,0 L 624,0 C 736,160 784,340 760,540 C 736,740 640,890 496,1000 L 0,1000 Z"
+            d="M 0,0 L 635,0 C 745,160 792,340 765,540 C 738,740 635,890 490,1000 L 0,1000 Z"
             fill="url(#signinBaseGrad)"
           />
 
           {/* Upper-right layered violet geometric sweep */}
           <path
-            d="M 330,0 L 624,0 C 736,160 784,340 760,540 C 745,665 695,775 620,865 C 580,680 570,510 560,360 C 540,210 435,95 330,0 Z"
+            d="M 300,0 L 635,0 C 745,160 792,340 765,540 C 745,680 685,800 590,900 C 575,700 580,520 560,360 C 535,200 415,90 300,0 Z"
             fill="url(#signinVioletSweep)"
           />
           <path
-            d="M 415,0 L 624,0 C 736,160 784,340 760,540 C 736,740 640,890 496,1000 L 470,1000 C 570,790 615,590 600,380 C 585,205 510,95 415,0 Z"
+            d="M 380,0 L 635,0 C 745,160 792,340 765,540 C 738,740 635,890 490,1000 L 455,1000 C 565,795 612,590 596,375 C 580,195 495,85 380,0 Z"
             fill="url(#signinCurveEdge)"
             fillOpacity="0.45"
           />
@@ -337,20 +338,20 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
             WebkitClipPath: 'url(#signinPanelClip)',
           }}
         >
-          <div className="absolute bottom-0 left-0 h-[52%] w-[86%]">
+          <div className="absolute bottom-0 left-0 h-[58%] w-[92%]">
             <Image
               src="/signupbuilding.png"
               alt="EliteStay modern residence"
               fill
               priority
               sizes="44vw"
-              className="object-contain object-left-bottom translate-y-[14%] -translate-x-[2%] scale-[1.06]"
+              className="object-contain object-left-bottom translate-y-[12%] -translate-x-[2%] scale-[1.06]"
             />
           </div>
           {/* Soft pale-lavender editorial fade behind the feature rows so text stays crisp */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_22%_45%,rgba(247,244,255,0.92)_0%,rgba(247,244,255,0.68)_38%,transparent_66%)]"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_52%,rgba(247,244,255,0.92)_0%,rgba(247,244,255,0.65)_36%,transparent_64%)]"
           />
         </div>
 
@@ -395,6 +396,20 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
               );
             })}
           </ul>
+        </div>
+
+        {/* Bottom Dark Translucent Trust Card */}
+        <div className="relative z-20 inline-flex w-fit min-w-[295px] items-center gap-3.5 rounded-2xl border border-white/20 bg-[#1e192b]/85 px-5 py-3.5 text-white shadow-xl backdrop-blur-md">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/25 text-violet-200">
+            <Users className="h-5 w-5" />
+          </span>
+          <span aria-hidden="true" className="h-8 w-px bg-white/25" />
+          <div className="leading-snug">
+            <div className="text-xs text-slate-300">Trusted by</div>
+            <div className="text-sm font-semibold text-white">
+              10,000+ residents across India
+            </div>
+          </div>
         </div>
       </aside>
 
