@@ -355,39 +355,16 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
 
       {/* Right Authentication Panel */}
       <main className="relative flex flex-1 flex-col justify-center bg-white px-6 py-10 sm:px-10 lg:px-12 xl:px-16 overflow-y-auto overflow-x-hidden">
-        {/* Crisp organic lavender corner accents on desktop */}
-        <svg
+        {/* Exact transparent PNG lavender corner accents on desktop */}
+        <Image
+          src="/images/signin-corners.png"
+          alt=""
           aria-hidden="true"
-          viewBox="0 0 260 260"
-          className="pointer-events-none absolute top-0 right-0 hidden h-52 w-52 lg:block"
-        >
-          <path
-            d="M70,0 C105,85 170,135 260,155 L260,0 Z"
-            fill="#e9d5ff"
-            fillOpacity="0.55"
-          />
-          <path
-            d="M125,0 C145,55 195,95 260,115 L260,0 Z"
-            fill="#c4b5fd"
-            fillOpacity="0.5"
-          />
-        </svg>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 280 260"
-          className="pointer-events-none absolute bottom-0 right-0 hidden h-52 w-56 lg:block"
-        >
-          <path
-            d="M65,260 C115,170 185,125 280,110 L280,260 Z"
-            fill="#e9d5ff"
-            fillOpacity="0.55"
-          />
-          <path
-            d="M135,260 C165,195 215,160 280,150 L280,260 Z"
-            fill="#c4b5fd"
-            fillOpacity="0.5"
-          />
-        </svg>
+          fill
+          priority
+          sizes="54vw"
+          className="pointer-events-none hidden object-cover object-right lg:block"
+        />
 
         {/* Compact mobile brand header */}
         <div className="mb-6 flex justify-center lg:hidden">
