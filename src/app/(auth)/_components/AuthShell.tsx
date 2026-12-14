@@ -273,7 +273,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         >
           <defs>
             <clipPath id="signinBedroomClip" clipPathUnits="objectBoundingBox">
-              <path d="M 0,0 L 0.79,0 C 0.93,0.14 0.99,0.34 0.96,0.54 C 0.92,0.72 0.85,0.88 0.70,1 L 0,1 Z" />
+              <path d="M 0,0 L 0.77,0 C 0.90,0.14 0.96,0.33 0.93,0.53 C 0.89,0.72 0.82,0.88 0.68,1 L 0,1 Z" />
             </clipPath>
           </defs>
         </svg>
@@ -306,16 +306,16 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Center Editorial Story & Benefits (kept cleanly inside pale-lavender zone) */}
-        <div className="relative z-20 space-y-7 my-auto py-6 max-w-[290px]">
+        <div className="relative z-20 space-y-7 my-auto py-6 max-w-[330px]">
           <div className="space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-600">
               Long-Term Stay Platform
             </p>
             <div className="h-0.5 w-9 rounded-full bg-violet-600" />
-            <h1 className="pt-1 text-4xl xl:text-[44px] font-extrabold tracking-tight leading-[1.1] text-slate-950">
+            <h1 className="pt-1 text-3xl xl:text-[42px] font-extrabold tracking-tight leading-[1.1] text-slate-950 whitespace-nowrap">
               Find. Book. <span className="text-violet-600">Stay.</span>
             </h1>
-            <p className="text-base xl:text-[17px] text-slate-600 leading-relaxed">
+            <p className="text-base xl:text-[17px] text-slate-600 max-w-[290px] leading-relaxed">
               Premium stays for modern residents and travelers.
             </p>
           </div>
@@ -355,16 +355,34 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
 
       {/* Right Authentication Panel */}
       <main className="relative flex flex-1 flex-col justify-center bg-white px-6 py-10 sm:px-10 lg:px-12 xl:px-16 overflow-y-auto overflow-x-hidden">
-        {/* Exact transparent PNG lavender corner accents on desktop */}
-        <Image
-          src="/images/signin-corners.png"
-          alt=""
+        {/* Crisp organic lavender corner accents on desktop */}
+        <svg
           aria-hidden="true"
-          fill
-          priority
-          sizes="54vw"
-          className="pointer-events-none hidden object-cover object-right lg:block"
-        />
+          viewBox="0 0 260 260"
+          className="pointer-events-none absolute top-0 right-0 hidden h-48 w-48 lg:block"
+        >
+          <path
+            d="M92,0 C110,72 168,118 260,145 L260,0 Z"
+            fill="#e9d5ff"
+            fillOpacity="0.6"
+          />
+          <path
+            d="M148,0 C165,48 205,82 260,104 L260,0 Z"
+            fill="#c4b5fd"
+            fillOpacity="0.6"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 280 260"
+          className="pointer-events-none absolute bottom-0 right-0 hidden h-48 w-52 lg:block"
+        >
+          <path
+            d="M80,260 C125,185 190,145 280,132 L280,260 Z"
+            fill="#c4b5fd"
+            fillOpacity="0.65"
+          />
+        </svg>
 
         {/* Compact mobile brand header */}
         <div className="mb-6 flex justify-center lg:hidden">
