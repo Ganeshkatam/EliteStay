@@ -47,6 +47,7 @@ const nextConfig: NextConfig = {
   },
   allowedDevOrigins: allowedOrigins,
   experimental: {
+    agentUpgrade: 'security',
     serverActions: {
       bodySizeLimit: '5mb',
       allowedOrigins,
