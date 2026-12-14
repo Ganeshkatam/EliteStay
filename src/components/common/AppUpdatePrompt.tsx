@@ -11,21 +11,12 @@ import {
   X,
 } from 'lucide-react';
 
-function formatDisplayVersion(rawVersion: string | null): string {
-  if (!rawVersion) return 'Latest';
-  const semver = rawVersion.split('+')[0]?.trim();
-  return semver ? `v${semver}` : rawVersion;
-}
-
 export function AppUpdatePrompt() {
-  const { updateAvailable, latestVersion, isUpdating, applyUpdate, dismiss } =
-    useAppUpdate();
+  const { updateAvailable, isUpdating, applyUpdate, dismiss } = useAppUpdate();
 
   if (!updateAvailable) {
     return null;
   }
-
-  const versionBadge = formatDisplayVersion(latestVersion);
 
   return (
     <aside
@@ -58,9 +49,6 @@ export function AppUpdatePrompt() {
               <h4 className="text-base sm:text-lg font-bold tracking-tight text-slate-950">
                 A new version is available!
               </h4>
-              <span className="rounded-full bg-violet-600 px-2.5 py-0.5 text-xs font-semibold text-white shadow-xs">
-                {versionBadge}
-              </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl">
               We&apos;ve rolled out new features, performance improvements, and
