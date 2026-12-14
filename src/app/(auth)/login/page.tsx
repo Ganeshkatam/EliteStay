@@ -484,7 +484,7 @@ function LoginForm() {
 
         <Button
           type="submit"
-          className="w-full h-11 rounded-xl bg-violet-600 text-white font-semibold hover:bg-violet-700 shadow-md shadow-violet-600/20"
+          className="w-full h-11 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 text-white font-semibold hover:from-violet-700 hover:to-purple-700 shadow-md shadow-violet-600/20 transition-all"
           disabled={isSubmittingCredentials}
         >
           {isSubmittingCredentials ? (

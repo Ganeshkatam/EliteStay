@@ -11,6 +11,7 @@ import {
   Layers,
   ShieldCheck,
   Sparkles,
+  Users,
   Zap,
 } from 'lucide-react';
 
@@ -260,56 +261,66 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
     );
   }
 
-  // Sign In & Auth Recovery Split-Screen with Geometric Chevron Divider
+  // Sign In & Auth Recovery: Light Hospitality Editorial Split-Screen with Organic Asymmetric Curve
   return (
-    <div className="flex min-h-screen bg-slate-50/70 lg:h-[100dvh] lg:overflow-hidden">
-      {/* Left Visual Showcase Panel */}
-      <aside className="relative hidden lg:flex lg:w-[44%] flex-col justify-between overflow-hidden bg-slate-950 p-10 xl:p-12 text-white">
+    <div className="flex min-h-screen bg-white lg:h-[100dvh] lg:overflow-hidden">
+      {/* Left Light Editorial Showcase Panel */}
+      <aside className="relative hidden lg:flex lg:w-[46%] xl:w-[48%] flex-col justify-between overflow-hidden bg-[#f7f3ff] p-10 xl:p-12 text-slate-900">
         <Image
           src="/images/hero-residence.jpg"
-          alt="EliteStay curated residence"
+          alt="EliteStay sunlit residence"
           fill
           priority
-          sizes="44vw"
-          className="object-cover object-center"
+          sizes="48vw"
+          className="object-cover object-right"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/60 to-slate-950/90" />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/40 to-transparent" />
+        {/* Soft pale-lavender editorial fade on left fading into warm room photography */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(106deg, #f7f3ff 34%, rgba(247,243,255,0.92) 48%, rgba(247,243,255,0.42) 64%, rgba(247,243,255,0.06) 80%)',
+          }}
+        />
 
         {/* Top Brand */}
         <div className="relative z-10">
           <Link href="/" className="inline-flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/25 bg-white/10 backdrop-blur-md">
-              <Home className="h-5 w-5 text-white" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-100/90 border border-violet-200/70 text-violet-600 shadow-xs">
+              <Home className="h-5 w-5" />
             </span>
-            <span className="text-xl font-bold tracking-tight text-white">
+            <span className="text-xl font-bold tracking-tight text-slate-950">
               EliteStay
             </span>
           </Link>
         </div>
 
-        {/* Center Value Proposition */}
-        <div className="relative z-10 space-y-6 my-auto py-8 pr-10">
+        {/* Center Editorial Story & Benefits */}
+        <div className="relative z-10 space-y-6 my-auto py-6 pr-12">
           <div className="space-y-3">
-            <h1 className="text-3xl xl:text-4xl font-bold tracking-tight leading-[1.15] text-white">
-              Find. Book. Stay.
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+              Long-Term Stay Platform
+            </p>
+            <div className="h-0.5 w-8 rounded-full bg-violet-600" />
+            <h1 className="pt-1 text-3xl xl:text-[42px] font-extrabold tracking-tight leading-[1.12] text-slate-950">
+              Find. Book. <span className="text-violet-600">Stay.</span>
             </h1>
-            <p className="text-sm xl:text-base text-slate-200/90 max-w-xs leading-relaxed">
+            <p className="text-sm xl:text-base text-slate-600 max-w-xs leading-relaxed">
               Premium stays for modern residents and travelers.
             </p>
-            <div className="h-0.5 w-10 rounded-full bg-violet-400/90" />
           </div>
 
-          <ul className="space-y-3.5">
+          <ul className="space-y-3">
             {SIGNIN_HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
               return (
                 <li
                   key={item.label}
-                  className="flex items-center gap-3 text-sm font-medium text-slate-100"
+                  className="flex items-center gap-3 text-sm font-medium text-slate-800"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/10 backdrop-blur-sm">
-                    <Icon className="h-4 w-4 text-violet-200" />
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-200/70 bg-violet-100/90 text-violet-600 shadow-xs">
+                    <Icon className="h-4 w-4" />
                   </span>
                   <span>{item.label}</span>
                 </li>
@@ -318,45 +329,73 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           </ul>
         </div>
 
-        {/* Bottom Trust Badge */}
-        <div className="relative z-10 flex items-center gap-2 text-xs font-medium text-slate-300">
-          <ShieldCheck className="h-4 w-4 text-emerald-400" />
-          <span>Trusted by 10,000+ residents across India</span>
+        {/* Bottom Darker Translucent Trust Indicator */}
+        <div className="relative z-10 inline-flex w-fit items-center gap-3 rounded-xl border border-white/15 bg-slate-900/75 px-4 py-2.5 text-white shadow-lg backdrop-blur-md">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/25 text-violet-200">
+            <Users className="h-4 w-4" />
+          </span>
+          <span aria-hidden="true" className="h-6 w-px bg-white/20" />
+          <div className="leading-tight">
+            <div className="text-[11px] text-slate-300">Trusted by</div>
+            <div className="text-xs font-semibold text-white">
+              10,000+ residents across India
+            </div>
+          </div>
         </div>
 
-        {/* Geometric Chevron Middle Divider */}
+        {/* Smooth Asymmetric Organic Bézier Curve Divider */}
         <svg
           aria-hidden="true"
           viewBox="0 0 140 1000"
           preserveAspectRatio="none"
           className="pointer-events-none absolute inset-y-0 -right-px z-20 h-full w-28 xl:w-36"
         >
-          <polygon
-            points="0,0 140,0 140,1000 8,1000 62,500"
-            fill="rgba(124, 58, 237, 0.42)"
+          {/* Soft lavender ribbon hugging the curve */}
+          <path
+            d="M4,0 C74,210 98,380 28,680 C-2,810 -6,920 -6,1000 L140,1000 L140,0 Z"
+            fill="rgba(196, 181, 253, 0.72)"
           />
-          <polygon
-            points="38,0 120,0 82,250 18,500 54,200"
-            fill="rgba(167, 139, 250, 0.55)"
-          />
-          <polygon
-            points="18,500 84,760 96,1000 28,1000 56,790"
-            fill="rgba(139, 92, 246, 0.58)"
-          />
-          <polygon
-            points="72,0 140,0 140,1000 64,1000 24,500"
-            fill="rgba(109, 40, 217, 0.45)"
-          />
-          <polygon
-            points="118,0 140,0 140,1000 94,1000 32,500"
+          {/* Crisp white organic curve */}
+          <path
+            d="M22,0 C94,215 118,385 48,680 C16,812 8,920 8,1000 L140,1000 L140,0 Z"
             fill="#ffffff"
+          />
+          <path
+            d="M22,0 C94,215 118,385 48,680 C16,812 8,920 8,1000"
+            fill="none"
+            stroke="#a78bfa"
+            strokeOpacity="0.45"
+            strokeWidth="1.5"
+            vectorEffect="non-scaling-stroke"
           />
         </svg>
       </aside>
 
-      {/* Right Form Panel */}
-      <main className="flex flex-1 flex-col justify-center bg-white px-4 py-10 sm:px-8 lg:w-[56%] lg:px-16 xl:px-24 overflow-y-auto">
-        <div className="mx-auto w-full max-w-md">{children}</div>
+      {/* Right Authentication Panel */}
+      <main className="relative flex flex-1 flex-col justify-center bg-white px-4 py-10 sm:px-8 lg:px-14 xl:px-20 overflow-y-auto">
+        {/* Subtle lavender organic corner accents on desktop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-20 hidden h-64 w-64 rounded-full bg-violet-100/70 blur-2xl lg:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -right-16 hidden h-72 w-72 rounded-full bg-purple-100/75 blur-2xl lg:block"
+        />
+
+        {/* Compact mobile brand header */}
+        <div className="mb-6 flex justify-center lg:hidden">
+          <Link href="/" className="inline-flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-100 text-violet-600">
+              <Home className="h-4 w-4" />
+            </span>
+            <span className="text-lg font-bold tracking-tight text-slate-950">
+              EliteStay
+            </span>
+          </Link>
+        </div>
+
+        <div className="relative z-10 mx-auto w-full max-w-md">{children}</div>
       </main>
     </div>
   );
