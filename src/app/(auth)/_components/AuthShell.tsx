@@ -265,14 +265,94 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen bg-white lg:h-[100dvh] lg:overflow-hidden">
       {/* Left Light Editorial Showcase Panel */}
       <aside className="relative hidden lg:flex lg:w-[46%] xl:w-[48%] flex-col justify-between overflow-hidden bg-white p-10 xl:p-12 text-slate-900">
+        {/* Crisp original bedroom photograph (no stretching or jagged raster cutouts) */}
         <Image
-          src="/images/signin-bedroom-clean.png"
+          src="/images/signin-bedroom.jpg"
           alt="EliteStay sunlit lavender-accented bedroom"
           fill
           priority
           sizes="48vw"
-          className="pointer-events-none object-fill"
+          className="pointer-events-none object-cover object-[42%_center]"
         />
+
+        {/* Crisp 100% vector SVG editorial wash, bottom-left accent, and right curved border */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 800 1000"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+        >
+          <defs>
+            <linearGradient
+              id="signinWashGrad"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="35%"
+            >
+              <stop offset="0%" stopColor="#efe9fe" />
+              <stop offset="55%" stopColor="#f8f5ff" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.96" />
+            </linearGradient>
+            <linearGradient
+              id="signinBottomAccent"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
+              <stop offset="0%" stopColor="#e9d5ff" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#a78bfa" stopOpacity="0.85" />
+            </linearGradient>
+            <linearGradient
+              id="signinRightRibbon"
+              x1="0%"
+              y1="0%"
+              x2="0%"
+              y2="100%"
+            >
+              <stop offset="0%" stopColor="#d8b4fe" />
+              <stop offset="50%" stopColor="#c4b5fd" />
+              <stop offset="100%" stopColor="#a78bfa" stopOpacity="0.9" />
+            </linearGradient>
+            <filter
+              id="signinWashBlur"
+              x="-10%"
+              y="-10%"
+              width="120%"
+              height="120%"
+            >
+              <feGaussianBlur stdDeviation="16" />
+            </filter>
+          </defs>
+
+          {/* Soft pale-lavender editorial sweep on left */}
+          <path
+            d="M 0,0 L 330,0 C 460,140 595,250 580,350 C 565,450 430,620 230,1000 L 0,1000 Z"
+            fill="url(#signinWashGrad)"
+            filter="url(#signinWashBlur)"
+          />
+          <path
+            d="M 0,0 L 300,0 C 430,140 560,250 545,350 C 530,450 400,620 200,1000 L 0,1000 Z"
+            fill="url(#signinWashGrad)"
+          />
+
+          {/* Bottom-left lavender organic wave */}
+          <path
+            d="M 0,760 C 90,820 245,860 320,1000 L 0,1000 Z"
+            fill="url(#signinBottomAccent)"
+          />
+
+          {/* Right-edge lavender curve + pure white cutout */}
+          <path
+            d="M 615,0 C 735,140 795,330 765,530 C 735,730 665,880 545,1000 L 800,1000 L 800,0 Z"
+            fill="url(#signinRightRibbon)"
+          />
+          <path
+            d="M 642,0 C 760,145 815,335 785,535 C 755,730 685,880 572,1000 L 800,1000 L 800,0 Z"
+            fill="#ffffff"
+          />
+        </svg>
 
         {/* Top Brand Lockup */}
         <div className="relative z-20">
