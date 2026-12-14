@@ -11,7 +11,6 @@ import {
   Layers,
   ShieldCheck,
   Sparkles,
-  Users,
   Zap,
 } from 'lucide-react';
 
@@ -317,20 +316,6 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
               );
             })}
           </ul>
-        </div>
-
-        {/* Bottom Dark Translucent Trust Card */}
-        <div className="relative z-20 inline-flex w-fit min-w-[295px] items-center gap-3.5 rounded-2xl border border-white/20 bg-[#1e192b]/85 px-5 py-3.5 text-white shadow-xl backdrop-blur-md">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/25 text-violet-200">
-            <Users className="h-5 w-5" />
-          </span>
-          <span aria-hidden="true" className="h-8 w-px bg-white/25" />
-          <div className="leading-snug">
-            <div className="text-xs text-slate-300">Trusted by</div>
-            <div className="text-sm font-semibold text-white">
-              10,000+ residents across India
-            </div>
-          </div>
         </div>
       </aside>
 
