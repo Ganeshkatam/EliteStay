@@ -265,40 +265,15 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-white lg:h-[100dvh] lg:overflow-hidden">
       {/* Left Light Editorial Showcase Panel */}
-      <aside className="relative hidden lg:flex lg:w-[48%] xl:w-[50%] flex-col justify-between overflow-hidden bg-white p-10 xl:p-12 text-slate-900">
-        {/* Soft pale-lavender editorial background on the left half only so right side stays pure #ffffff */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_25%,#ede4ff_0%,#f7f3ff_42%,transparent_72%)]"
-        />
-        {/* Clipped & feathered bedroom image layer (separated from background & contour) */}
+      <aside className="relative hidden lg:flex lg:w-[46%] xl:w-[48%] flex-col justify-between overflow-hidden bg-white p-10 xl:p-12 text-slate-900">
+        {/* Exact clipPath matching the right lavender curve to clip out the outer black margin */}
         <svg
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-0 w-0"
         >
           <defs>
-            <linearGradient
-              id="signinPhotoLeftFeather"
-              x1="0%"
-              y1="0%"
-              x2="100%"
-              y2="0%"
-            >
-              <stop offset="28%" stopColor="black" />
-              <stop offset="48%" stopColor="white" />
-              <stop offset="100%" stopColor="white" />
-            </linearGradient>
-            <mask id="signinBedroomMask" maskContentUnits="objectBoundingBox">
-              <rect
-                x="0"
-                y="0"
-                width="1"
-                height="1"
-                fill="url(#signinPhotoLeftFeather)"
-              />
-            </mask>
             <clipPath id="signinBedroomClip" clipPathUnits="objectBoundingBox">
-              <path d="M 0.34,0 L 0.78,0 C 0.94,0.16 1.0,0.34 0.95,0.52 C 0.90,0.72 0.76,0.88 0.58,1 L 0.20,1 C 0.36,0.72 0.54,0.46 0.56,0.34 C 0.58,0.22 0.46,0.10 0.34,0 Z" />
+              <path d="M 0,0 L 0.79,0 C 0.93,0.14 0.99,0.34 0.96,0.54 C 0.92,0.72 0.85,0.88 0.70,1 L 0,1 Z" />
             </clipPath>
           </defs>
         </svg>
@@ -310,48 +285,15 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
             WebkitClipPath: 'url(#signinBedroomClip)',
           }}
         >
-          <div
-            className="relative h-full w-full"
-            style={{
-              maskImage: 'url(#signinBedroomMask)',
-              WebkitMaskImage: 'url(#signinBedroomMask)',
-            }}
-          >
-            <Image
-              src="/images/signin-bedroom.jpg"
-              alt="EliteStay sunlit lavender-accented bedroom"
-              fill
-              priority
-              sizes="50vw"
-              className="object-cover object-[42%_center]"
-            />
-          </div>
+          <Image
+            src="/images/signin-bedroom.jpg"
+            alt="EliteStay sunlit lavender-accented bedroom"
+            fill
+            priority
+            sizes="48vw"
+            className="object-fill"
+          />
         </div>
-
-        {/* Separate Violet Contour along the clipped right boundary */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1000 1000"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 z-10 h-full w-full"
-        >
-          <path
-            d="M 780,0 C 940,160 1000,340 950,520 C 900,720 760,880 580,1000"
-            fill="none"
-            stroke="#c4b5fd"
-            strokeOpacity="0.85"
-            strokeWidth="22"
-            vectorEffect="non-scaling-stroke"
-          />
-          <path
-            d="M 780,0 C 940,160 1000,340 950,520 C 900,720 760,880 580,1000"
-            fill="none"
-            stroke="#a78bfa"
-            strokeOpacity="0.45"
-            strokeWidth="2"
-            vectorEffect="non-scaling-stroke"
-          />
-        </svg>
 
         {/* Top Brand Lockup */}
         <div className="relative z-20">
