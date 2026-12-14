@@ -266,94 +266,15 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen bg-white lg:h-[100dvh] lg:overflow-hidden">
       {/* Left Light Editorial Showcase Panel */}
       <aside className="relative hidden lg:flex lg:w-[46%] xl:w-[48%] flex-col justify-between overflow-hidden bg-white p-10 xl:p-12 text-slate-900">
-        {/* Crisp Vector SVG Backdrop + Layered Violet Sweep + Organic Curved Cutout */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 800 1000"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-        >
-          <defs>
-            <linearGradient
-              id="signinBaseGrad"
-              x1="0%"
-              y1="0%"
-              x2="100%"
-              y2="100%"
-            >
-              <stop offset="0%" stopColor="#efe9fe" />
-              <stop offset="55%" stopColor="#f7f4ff" />
-              <stop offset="100%" stopColor="#e9dfff" />
-            </linearGradient>
-            <linearGradient
-              id="signinVioletSweep"
-              x1="0%"
-              y1="0%"
-              x2="100%"
-              y2="100%"
-            >
-              <stop offset="0%" stopColor="#8b7cf6" stopOpacity="0.88" />
-              <stop offset="55%" stopColor="#7c68ee" stopOpacity="0.72" />
-              <stop offset="100%" stopColor="#c4b5fd" stopOpacity="0.45" />
-            </linearGradient>
-            <linearGradient
-              id="signinCurveEdge"
-              x1="0%"
-              y1="0%"
-              x2="0%"
-              y2="100%"
-            >
-              <stop offset="0%" stopColor="#c4b5fd" />
-              <stop offset="55%" stopColor="#a78bfa" />
-              <stop offset="100%" stopColor="#d8b4fe" />
-            </linearGradient>
-            <clipPath id="signinPanelClip" clipPathUnits="objectBoundingBox">
-              <path d="M 0,0 L 0.79375,0 C 0.93125,0.16 0.99,0.34 0.95625,0.54 C 0.9225,0.74 0.79375,0.89 0.6125,1 L 0,1 Z" />
-            </clipPath>
-          </defs>
-
-          {/* Base pale-lavender surface clipped to the organic curve */}
-          <path
-            d="M 0,0 L 635,0 C 745,160 792,340 765,540 C 738,740 635,890 490,1000 L 0,1000 Z"
-            fill="url(#signinBaseGrad)"
-          />
-
-          {/* Upper-right layered violet geometric sweep */}
-          <path
-            d="M 300,0 L 635,0 C 745,160 792,340 765,540 C 745,680 685,800 590,900 C 575,700 580,520 560,360 C 535,200 415,90 300,0 Z"
-            fill="url(#signinVioletSweep)"
-          />
-          <path
-            d="M 380,0 L 635,0 C 745,160 792,340 765,540 C 738,740 635,890 490,1000 L 455,1000 C 565,795 612,590 596,375 C 580,195 495,85 380,0 Z"
-            fill="url(#signinCurveEdge)"
-            fillOpacity="0.45"
-          />
-        </svg>
-
-        {/* Bottom-left modern purple-lit building clipped inside the organic curve */}
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            clipPath: 'url(#signinPanelClip)',
-            WebkitClipPath: 'url(#signinPanelClip)',
-          }}
-        >
-          <div className="absolute bottom-0 left-0 h-[58%] w-[92%]">
-            <Image
-              src="/signupbuilding.png"
-              alt="EliteStay modern residence"
-              fill
-              priority
-              sizes="44vw"
-              className="object-contain object-left-bottom translate-y-[12%] -translate-x-[2%] scale-[1.06]"
-            />
-          </div>
-          {/* Soft pale-lavender editorial fade behind the feature rows so text stays crisp */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_52%,rgba(247,244,255,0.92)_0%,rgba(247,244,255,0.65)_36%,transparent_64%)]"
-          />
-        </div>
+        <Image
+          src="/images/placeholders/signin-bedroom.png"
+          alt="EliteStay sunlit lavender-accented bedroom"
+          fill
+          priority
+          unoptimized
+          sizes="48vw"
+          className="pointer-events-none object-fill"
+        />
 
         {/* Top Brand Lockup */}
         <div className="relative z-20">
