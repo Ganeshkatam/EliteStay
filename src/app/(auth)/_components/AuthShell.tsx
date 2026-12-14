@@ -274,22 +274,50 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           sizes="48vw"
           className="object-cover object-right"
         />
-        {/* Soft pale-lavender editorial fade on left fading into warm room photography */}
-        <div
+        {/* Curved pale-lavender editorial sweep over the left side of the photo */}
+        <svg
           aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(106deg, #f7f3ff 34%, rgba(247,243,255,0.92) 48%, rgba(247,243,255,0.42) 64%, rgba(247,243,255,0.06) 80%)',
-          }}
-        />
+          viewBox="0 0 600 900"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        >
+          <defs>
+            <linearGradient
+              id="editorialLavenderWash"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="45%"
+            >
+              <stop offset="0%" stopColor="#efe9fe" />
+              <stop offset="55%" stopColor="#f8f5ff" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.92" />
+            </linearGradient>
+            <filter
+              id="editorialSoftEdge"
+              x="-10%"
+              y="-10%"
+              width="120%"
+              height="120%"
+            >
+              <feGaussianBlur stdDeviation="14" />
+            </filter>
+          </defs>
+          <path
+            d="M0,0 L265,0 C345,145 435,280 415,375 C395,465 305,630 165,900 L0,900 Z"
+            fill="url(#editorialLavenderWash)"
+            filter="url(#editorialSoftEdge)"
+          />
+          <path
+            d="M0,0 L245,0 C325,140 410,275 390,370 C370,460 285,625 145,900 L0,900 Z"
+            fill="url(#editorialLavenderWash)"
+          />
+        </svg>
 
         {/* Top Brand */}
         <div className="relative z-10">
           <Link href="/" className="inline-flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-100/90 border border-violet-200/70 text-violet-600 shadow-xs">
-              <Home className="h-5 w-5" />
-            </span>
+            <Home className="h-6 w-6 text-violet-600" />
             <span className="text-xl font-bold tracking-tight text-slate-950">
               EliteStay
             </span>
@@ -297,7 +325,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Center Editorial Story & Benefits */}
-        <div className="relative z-10 space-y-6 my-auto py-6 pr-12">
+        <div className="relative z-10 space-y-6 my-auto py-6 pr-16">
           <div className="space-y-3">
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
               Long-Term Stay Platform
@@ -343,28 +371,28 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        {/* Smooth Asymmetric Organic Bézier Curve Divider */}
+        {/* Sweeping Asymmetric Organic Bézier Curve Divider */}
         <svg
           aria-hidden="true"
-          viewBox="0 0 140 1000"
+          viewBox="0 0 180 1000"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-y-0 -right-px z-20 h-full w-28 xl:w-36"
+          className="pointer-events-none absolute inset-y-0 -right-px z-20 h-full w-36 xl:w-48"
         >
-          {/* Soft lavender ribbon hugging the curve */}
+          {/* Tapered lavender ribbon hugging the organic curve */}
           <path
-            d="M4,0 C74,210 98,380 28,680 C-2,810 -6,920 -6,1000 L140,1000 L140,0 Z"
-            fill="rgba(196, 181, 253, 0.72)"
+            d="M2,0 C82,135 128,310 112,515 C96,720 44,875 0,1000 L180,1000 L180,0 Z"
+            fill="rgba(196, 181, 253, 0.78)"
           />
-          {/* Crisp white organic curve */}
+          {/* Crisp white asymmetric organic curve */}
           <path
-            d="M22,0 C94,215 118,385 48,680 C16,812 8,920 8,1000 L140,1000 L140,0 Z"
+            d="M34,0 C110,145 148,325 124,530 C102,725 48,880 6,1000 L180,1000 L180,0 Z"
             fill="#ffffff"
           />
           <path
-            d="M22,0 C94,215 118,385 48,680 C16,812 8,920 8,1000"
+            d="M34,0 C110,145 148,325 124,530 C102,725 48,880 6,1000"
             fill="none"
             stroke="#a78bfa"
-            strokeOpacity="0.45"
+            strokeOpacity="0.4"
             strokeWidth="1.5"
             vectorEffect="non-scaling-stroke"
           />
@@ -372,16 +400,40 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Right Authentication Panel */}
-      <main className="relative flex flex-1 flex-col justify-center bg-white px-4 py-10 sm:px-8 lg:px-14 xl:px-20 overflow-y-auto">
-        {/* Subtle lavender organic corner accents on desktop */}
-        <div
+      <main className="relative flex flex-1 flex-col justify-center bg-white px-4 py-10 sm:px-8 lg:px-14 xl:px-20 overflow-y-auto overflow-x-hidden">
+        {/* Crisp organic lavender corner accents on desktop */}
+        <svg
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-20 hidden h-64 w-64 rounded-full bg-violet-100/70 blur-2xl lg:block"
-        />
-        <div
+          viewBox="0 0 260 260"
+          className="pointer-events-none absolute top-0 right-0 hidden h-52 w-52 lg:block"
+        >
+          <path
+            d="M70,0 C105,85 170,135 260,155 L260,0 Z"
+            fill="#e9d5ff"
+            fillOpacity="0.55"
+          />
+          <path
+            d="M125,0 C145,55 195,95 260,115 L260,0 Z"
+            fill="#c4b5fd"
+            fillOpacity="0.5"
+          />
+        </svg>
+        <svg
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -right-16 hidden h-72 w-72 rounded-full bg-purple-100/75 blur-2xl lg:block"
-        />
+          viewBox="0 0 280 260"
+          className="pointer-events-none absolute bottom-0 right-0 hidden h-52 w-56 lg:block"
+        >
+          <path
+            d="M65,260 C115,170 185,125 280,110 L280,260 Z"
+            fill="#e9d5ff"
+            fillOpacity="0.55"
+          />
+          <path
+            d="M135,260 C165,195 215,160 280,150 L280,260 Z"
+            fill="#c4b5fd"
+            fillOpacity="0.5"
+          />
+        </svg>
 
         {/* Compact mobile brand header */}
         <div className="mb-6 flex justify-center lg:hidden">
