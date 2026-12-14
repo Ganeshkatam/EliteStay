@@ -265,15 +265,94 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen bg-white lg:h-[100dvh] lg:overflow-hidden">
       {/* Left Light Editorial Showcase Panel */}
       <aside className="relative hidden lg:flex lg:w-[46%] xl:w-[48%] flex-col justify-between overflow-hidden bg-white p-10 xl:p-12 text-slate-900">
-        <Image
-          src="/images/signin-showcase.png"
-          alt="EliteStay sunlit lavender-accented bedroom"
-          fill
-          priority
-          unoptimized
-          sizes="48vw"
-          className="pointer-events-none object-fill"
-        />
+        {/* Crisp Vector SVG Backdrop + Layered Violet Sweep + Organic Curved Cutout */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 800 1000"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        >
+          <defs>
+            <linearGradient
+              id="signinBaseGrad"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
+              <stop offset="0%" stopColor="#efe9fe" />
+              <stop offset="55%" stopColor="#f7f4ff" />
+              <stop offset="100%" stopColor="#e9dfff" />
+            </linearGradient>
+            <linearGradient
+              id="signinVioletSweep"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
+              <stop offset="0%" stopColor="#8b7cf6" stopOpacity="0.88" />
+              <stop offset="55%" stopColor="#7c68ee" stopOpacity="0.72" />
+              <stop offset="100%" stopColor="#c4b5fd" stopOpacity="0.45" />
+            </linearGradient>
+            <linearGradient
+              id="signinCurveEdge"
+              x1="0%"
+              y1="0%"
+              x2="0%"
+              y2="100%"
+            >
+              <stop offset="0%" stopColor="#c4b5fd" />
+              <stop offset="55%" stopColor="#a78bfa" />
+              <stop offset="100%" stopColor="#d8b4fe" />
+            </linearGradient>
+            <clipPath id="signinPanelClip" clipPathUnits="objectBoundingBox">
+              <path d="M 0,0 L 0.78,0 C 0.92,0.16 0.98,0.34 0.95,0.54 C 0.92,0.74 0.80,0.89 0.62,1 L 0,1 Z" />
+            </clipPath>
+          </defs>
+
+          {/* Base pale-lavender surface clipped to the organic curve */}
+          <path
+            d="M 0,0 L 624,0 C 736,160 784,340 760,540 C 736,740 640,890 496,1000 L 0,1000 Z"
+            fill="url(#signinBaseGrad)"
+          />
+
+          {/* Upper-right layered violet geometric sweep */}
+          <path
+            d="M 330,0 L 624,0 C 736,160 784,340 760,540 C 745,665 695,775 620,865 C 580,680 570,510 560,360 C 540,210 435,95 330,0 Z"
+            fill="url(#signinVioletSweep)"
+          />
+          <path
+            d="M 415,0 L 624,0 C 736,160 784,340 760,540 C 736,740 640,890 496,1000 L 470,1000 C 570,790 615,590 600,380 C 585,205 510,95 415,0 Z"
+            fill="url(#signinCurveEdge)"
+            fillOpacity="0.45"
+          />
+        </svg>
+
+        {/* Bottom-left modern purple-lit building clipped inside the organic curve */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            clipPath: 'url(#signinPanelClip)',
+            WebkitClipPath: 'url(#signinPanelClip)',
+          }}
+        >
+          <div className="absolute bottom-0 left-0 h-[52%] w-[86%]">
+            <Image
+              src="/signupbuilding.png"
+              alt="EliteStay modern residence"
+              fill
+              priority
+              sizes="44vw"
+              className="object-contain object-left-bottom translate-y-[14%] -translate-x-[2%] scale-[1.06]"
+            />
+          </div>
+          {/* Soft pale-lavender editorial fade behind the feature rows so text stays crisp */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_22%_45%,rgba(247,244,255,0.92)_0%,rgba(247,244,255,0.68)_38%,transparent_66%)]"
+          />
+        </div>
 
         {/* Top Brand Lockup */}
         <div className="relative z-20">
