@@ -272,7 +272,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         >
           <defs>
             <clipPath id="signinBedroomClip" clipPathUnits="objectBoundingBox">
-              <path d="M 0,0 L 0.77,0 C 0.90,0.14 0.96,0.33 0.93,0.53 C 0.89,0.72 0.82,0.88 0.68,1 L 0,1 Z" />
+              <path d="M 0,0 L 0.805,0 C 0.925,0.14 0.98,0.32 0.945,0.53 C 0.915,0.72 0.855,0.88 0.715,1 L 0,1 Z" />
             </clipPath>
           </defs>
         </svg>
