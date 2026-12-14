@@ -4,7 +4,7 @@ import {
   SEARCH_DEFAULTS,
   type SearchFilters,
 } from '@/features/search/lib/search-params';
-import * as typeCache from '@/features/guest/discovery/home/api/accommodation-type-cache';
+import * as accommodationTypes from '@/features/search/lib/accommodation-types';
 import * as supabaseServer from '@/lib/supabase/server';
 
 function makeFilters(overrides: Partial<SearchFilters> = {}): SearchFilters {
@@ -20,7 +20,10 @@ describe('Strict Search Results', () => {
   });
 
   it('returns empty results when accommodationType does not resolve to a valid ID', async () => {
-    vi.spyOn(typeCache, 'resolveAccommodationTypeId').mockResolvedValue(null);
+    vi.spyOn(
+      accommodationTypes,
+      'resolveAccommodationTypeId'
+    ).mockResolvedValue(null);
     const rpcMock = vi.fn();
     vi.spyOn(supabaseServer, 'createClient').mockResolvedValue({
       rpc: rpcMock,
