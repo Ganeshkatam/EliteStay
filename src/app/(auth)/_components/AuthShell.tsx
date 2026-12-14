@@ -272,7 +272,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           fill
           priority
           sizes="48vw"
-          className="pointer-events-none object-cover object-[42%_center]"
+          className="pointer-events-none object-cover object-[34%_center]"
         />
 
         {/* Crisp 100% vector SVG editorial wash, bottom-left accent, and right curved border */}
@@ -343,13 +343,13 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
             fill="url(#signinBottomAccent)"
           />
 
-          {/* Right-edge lavender curve + pure white cutout */}
+          {/* Right-edge lavender curve + pure white cutout (extends past 800 to prevent 1px seam) */}
           <path
-            d="M 615,0 C 735,140 795,330 765,530 C 735,730 665,880 545,1000 L 800,1000 L 800,0 Z"
+            d="M 605,0 C 725,140 780,330 750,530 C 720,730 650,880 530,1000 L 820,1000 L 820,0 Z"
             fill="url(#signinRightRibbon)"
           />
           <path
-            d="M 642,0 C 760,145 815,335 785,535 C 755,730 685,880 572,1000 L 800,1000 L 800,0 Z"
+            d="M 632,0 C 752,140 807,330 777,530 C 747,730 677,880 558,1000 L 820,1000 L 820,0 Z"
             fill="#ffffff"
           />
         </svg>
@@ -399,7 +399,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Right Authentication Panel */}
-      <main className="relative flex flex-1 flex-col justify-center bg-white px-6 py-10 sm:px-10 lg:px-12 xl:px-16 overflow-y-auto overflow-x-hidden">
+      <main className="relative z-10 -ml-px flex flex-1 flex-col justify-center bg-white px-6 py-10 sm:px-10 lg:px-12 xl:px-16 overflow-y-auto overflow-x-hidden">
         {/* Crisp organic lavender corner accents on desktop */}
         <svg
           aria-hidden="true"
