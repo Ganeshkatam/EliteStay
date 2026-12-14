@@ -265,14 +265,14 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-white lg:h-[100dvh] lg:overflow-hidden">
       {/* Left Light Editorial Showcase Panel */}
-      <aside className="relative hidden lg:flex lg:w-[46%] xl:w-[48%] flex-col justify-between overflow-hidden bg-[#f7f3ff] p-10 xl:p-12 text-slate-900">
+      <aside className="relative hidden lg:flex lg:w-[47%] xl:w-[49%] flex-col justify-between overflow-hidden bg-[#f6f2ff] p-10 xl:p-12 text-slate-900">
         <Image
-          src="/images/hero-residence.jpg"
-          alt="EliteStay sunlit residence"
+          src="/images/signin-bedroom.jpg"
+          alt="EliteStay sunlit lavender-accented bedroom"
           fill
           priority
-          sizes="48vw"
-          className="object-cover object-right"
+          sizes="49vw"
+          className="object-cover object-[68%_center]"
         />
         {/* Curved pale-lavender editorial sweep over the left side of the photo */}
         <svg
@@ -304,51 +304,51 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
             </filter>
           </defs>
           <path
-            d="M0,0 L265,0 C345,145 435,280 415,375 C395,465 305,630 165,900 L0,900 Z"
+            d="M0,0 L205,0 C285,135 355,260 335,355 C315,445 230,610 118,900 L0,900 Z"
             fill="url(#editorialLavenderWash)"
             filter="url(#editorialSoftEdge)"
           />
           <path
-            d="M0,0 L245,0 C325,140 410,275 390,370 C370,460 285,625 145,900 L0,900 Z"
+            d="M0,0 L185,0 C265,135 335,255 315,350 C295,440 215,605 102,900 L0,900 Z"
             fill="url(#editorialLavenderWash)"
           />
         </svg>
 
-        {/* Top Brand */}
+        {/* Top Brand Lockup */}
         <div className="relative z-10">
-          <Link href="/" className="inline-flex items-center gap-2.5">
-            <Home className="h-6 w-6 text-violet-600" />
-            <span className="text-xl font-bold tracking-tight text-slate-950">
+          <Link href="/" className="inline-flex items-center gap-3">
+            <Home className="h-8 w-8 text-violet-600" />
+            <span className="text-2xl xl:text-[26px] font-bold tracking-tight text-slate-950">
               EliteStay
             </span>
           </Link>
         </div>
 
         {/* Center Editorial Story & Benefits */}
-        <div className="relative z-10 space-y-6 my-auto py-6 pr-16">
+        <div className="relative z-10 space-y-7 my-auto py-6 pr-14">
           <div className="space-y-3">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-600">
               Long-Term Stay Platform
             </p>
-            <div className="h-0.5 w-8 rounded-full bg-violet-600" />
-            <h1 className="pt-1 text-3xl xl:text-[42px] font-extrabold tracking-tight leading-[1.12] text-slate-950">
+            <div className="h-0.5 w-9 rounded-full bg-violet-600" />
+            <h1 className="pt-1 text-4xl xl:text-[46px] font-extrabold tracking-tight leading-[1.1] text-slate-950">
               Find. Book. <span className="text-violet-600">Stay.</span>
             </h1>
-            <p className="text-sm xl:text-base text-slate-600 max-w-xs leading-relaxed">
+            <p className="text-base xl:text-[17px] text-slate-600 max-w-xs leading-relaxed">
               Premium stays for modern residents and travelers.
             </p>
           </div>
 
-          <ul className="space-y-3">
+          <ul className="space-y-4">
             {SIGNIN_HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
               return (
                 <li
                   key={item.label}
-                  className="flex items-center gap-3 text-sm font-medium text-slate-800"
+                  className="flex items-center gap-3.5 text-[15px] font-medium text-slate-800"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-200/70 bg-violet-100/90 text-violet-600 shadow-xs">
-                    <Icon className="h-4 w-4" />
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-violet-200/75 bg-violet-100/95 text-violet-600 shadow-xs">
+                    <Icon className="h-5 w-5" />
                   </span>
                   <span>{item.label}</span>
                 </li>
@@ -357,15 +357,15 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           </ul>
         </div>
 
-        {/* Bottom Darker Translucent Trust Indicator */}
-        <div className="relative z-10 inline-flex w-fit items-center gap-3 rounded-xl border border-white/15 bg-slate-900/75 px-4 py-2.5 text-white shadow-lg backdrop-blur-md">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/25 text-violet-200">
-            <Users className="h-4 w-4" />
+        {/* Bottom Darker Translucent Trust Card */}
+        <div className="relative z-10 inline-flex w-fit min-w-[295px] items-center gap-3.5 rounded-2xl border border-white/20 bg-slate-900/78 px-5 py-3.5 text-white shadow-xl backdrop-blur-md">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/25 text-violet-200">
+            <Users className="h-5 w-5" />
           </span>
-          <span aria-hidden="true" className="h-6 w-px bg-white/20" />
-          <div className="leading-tight">
-            <div className="text-[11px] text-slate-300">Trusted by</div>
-            <div className="text-xs font-semibold text-white">
+          <span aria-hidden="true" className="h-8 w-px bg-white/20" />
+          <div className="leading-snug">
+            <div className="text-xs text-slate-300">Trusted by</div>
+            <div className="text-sm font-semibold text-white">
               10,000+ residents across India
             </div>
           </div>
@@ -378,21 +378,21 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           preserveAspectRatio="none"
           className="pointer-events-none absolute inset-y-0 -right-px z-20 h-full w-36 xl:w-48"
         >
-          {/* Tapered lavender ribbon hugging the organic curve */}
+          {/* Consistent-width lavender contour hugging the curve */}
           <path
-            d="M2,0 C82,135 128,310 112,515 C96,720 44,875 0,1000 L180,1000 L180,0 Z"
+            d="M12,0 C88,145 126,320 106,525 C86,725 36,880 0,1000 L180,1000 L180,0 Z"
             fill="rgba(196, 181, 253, 0.78)"
           />
           {/* Crisp white asymmetric organic curve */}
           <path
-            d="M34,0 C110,145 148,325 124,530 C102,725 48,880 6,1000 L180,1000 L180,0 Z"
+            d="M34,0 C110,145 148,320 128,525 C108,725 58,880 22,1000 L180,1000 L180,0 Z"
             fill="#ffffff"
           />
           <path
-            d="M34,0 C110,145 148,325 124,530 C102,725 48,880 6,1000"
+            d="M34,0 C110,145 148,320 128,525 C108,725 58,880 22,1000"
             fill="none"
             stroke="#a78bfa"
-            strokeOpacity="0.4"
+            strokeOpacity="0.45"
             strokeWidth="1.5"
             vectorEffect="non-scaling-stroke"
           />
@@ -400,7 +400,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Right Authentication Panel */}
-      <main className="relative flex flex-1 flex-col justify-center bg-white px-4 py-10 sm:px-8 lg:px-14 xl:px-20 overflow-y-auto overflow-x-hidden">
+      <main className="relative flex flex-1 flex-col justify-center bg-white px-6 py-10 sm:px-10 lg:px-12 xl:px-16 overflow-y-auto overflow-x-hidden">
         {/* Crisp organic lavender corner accents on desktop */}
         <svg
           aria-hidden="true"
@@ -447,7 +447,9 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           </Link>
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-md">{children}</div>
+        <div className="relative z-10 mx-auto w-full max-w-[420px]">
+          {children}
+        </div>
       </main>
     </div>
   );
