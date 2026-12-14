@@ -265,57 +265,96 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-white lg:h-[100dvh] lg:overflow-hidden">
       {/* Left Light Editorial Showcase Panel */}
-      <aside className="relative hidden lg:flex lg:w-[47%] xl:w-[49%] flex-col justify-between overflow-hidden bg-[#f6f2ff] p-10 xl:p-12 text-slate-900">
-        <Image
-          src="/images/signin-bedroom.jpg"
-          alt="EliteStay sunlit lavender-accented bedroom"
-          fill
-          priority
-          sizes="49vw"
-          className="object-cover object-[58%_center]"
+      <aside className="relative hidden lg:flex lg:w-[48%] xl:w-[50%] flex-col justify-between overflow-hidden bg-white p-10 xl:p-12 text-slate-900">
+        {/* Soft pale-lavender editorial background on the left half only so right side stays pure #ffffff */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_25%,#ede4ff_0%,#f7f3ff_42%,transparent_72%)]"
         />
-        {/* Curved pale-lavender editorial sweep preserving broad visible bedroom area */}
+        {/* Clipped & feathered bedroom image layer (separated from background & contour) */}
         <svg
           aria-hidden="true"
-          viewBox="0 0 600 900"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full"
+          className="pointer-events-none absolute inset-0 h-0 w-0"
         >
           <defs>
             <linearGradient
-              id="editorialLavenderWash"
+              id="signinPhotoLeftFeather"
               x1="0%"
               y1="0%"
               x2="100%"
-              y2="45%"
+              y2="0%"
             >
-              <stop offset="0%" stopColor="#efe9fe" />
-              <stop offset="58%" stopColor="#f8f5ff" />
-              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.92" />
+              <stop offset="28%" stopColor="black" />
+              <stop offset="48%" stopColor="white" />
+              <stop offset="100%" stopColor="white" />
             </linearGradient>
-            <filter
-              id="editorialSoftEdge"
-              x="-10%"
-              y="-10%"
-              width="120%"
-              height="120%"
-            >
-              <feGaussianBlur stdDeviation="12" />
-            </filter>
+            <mask id="signinBedroomMask" maskContentUnits="objectBoundingBox">
+              <rect
+                x="0"
+                y="0"
+                width="1"
+                height="1"
+                fill="url(#signinPhotoLeftFeather)"
+              />
+            </mask>
+            <clipPath id="signinBedroomClip" clipPathUnits="objectBoundingBox">
+              <path d="M 0.34,0 L 0.78,0 C 0.94,0.16 1.0,0.34 0.95,0.52 C 0.90,0.72 0.76,0.88 0.58,1 L 0.20,1 C 0.36,0.72 0.54,0.46 0.56,0.34 C 0.58,0.22 0.46,0.10 0.34,0 Z" />
+            </clipPath>
           </defs>
+        </svg>
+
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            clipPath: 'url(#signinBedroomClip)',
+            WebkitClipPath: 'url(#signinBedroomClip)',
+          }}
+        >
+          <div
+            className="relative h-full w-full"
+            style={{
+              maskImage: 'url(#signinBedroomMask)',
+              WebkitMaskImage: 'url(#signinBedroomMask)',
+            }}
+          >
+            <Image
+              src="/images/signin-bedroom.jpg"
+              alt="EliteStay sunlit lavender-accented bedroom"
+              fill
+              priority
+              sizes="50vw"
+              className="object-cover object-[42%_center]"
+            />
+          </div>
+        </div>
+
+        {/* Separate Violet Contour along the clipped right boundary */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1000 1000"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+        >
           <path
-            d="M0,0 L180,0 C260,130 330,250 310,345 C290,435 210,605 105,900 L0,900 Z"
-            fill="url(#editorialLavenderWash)"
-            filter="url(#editorialSoftEdge)"
+            d="M 780,0 C 940,160 1000,340 950,520 C 900,720 760,880 580,1000"
+            fill="none"
+            stroke="#c4b5fd"
+            strokeOpacity="0.85"
+            strokeWidth="22"
+            vectorEffect="non-scaling-stroke"
           />
           <path
-            d="M0,0 L165,0 C245,130 315,250 295,345 C275,435 195,605 90,900 L0,900 Z"
-            fill="url(#editorialLavenderWash)"
+            d="M 780,0 C 940,160 1000,340 950,520 C 900,720 760,880 580,1000"
+            fill="none"
+            stroke="#a78bfa"
+            strokeOpacity="0.45"
+            strokeWidth="2"
+            vectorEffect="non-scaling-stroke"
           />
         </svg>
 
         {/* Top Brand Lockup */}
-        <div className="relative z-10">
+        <div className="relative z-20">
           <Link href="/" className="inline-flex items-center gap-3">
             <Home className="h-8 w-8 text-violet-600" />
             <span className="text-2xl xl:text-[26px] font-bold tracking-tight text-slate-950">
@@ -324,17 +363,17 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           </Link>
         </div>
 
-        {/* Center Editorial Story & Benefits */}
-        <div className="relative z-10 space-y-7 my-auto py-6 pr-14">
+        {/* Center Editorial Story & Benefits (kept cleanly inside pale-lavender zone) */}
+        <div className="relative z-20 space-y-7 my-auto py-6 max-w-[290px]">
           <div className="space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-600">
               Long-Term Stay Platform
             </p>
             <div className="h-0.5 w-9 rounded-full bg-violet-600" />
-            <h1 className="pt-1 text-4xl xl:text-[46px] font-extrabold tracking-tight leading-[1.1] text-slate-950">
+            <h1 className="pt-1 text-4xl xl:text-[44px] font-extrabold tracking-tight leading-[1.1] text-slate-950">
               Find. Book. <span className="text-violet-600">Stay.</span>
             </h1>
-            <p className="text-base xl:text-[17px] text-slate-600 max-w-xs leading-relaxed">
+            <p className="text-base xl:text-[17px] text-slate-600 leading-relaxed">
               Premium stays for modern residents and travelers.
             </p>
           </div>
@@ -358,7 +397,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Bottom Dark Translucent Trust Card */}
-        <div className="relative z-10 inline-flex w-fit min-w-[295px] items-center gap-3.5 rounded-2xl border border-white/20 bg-[#1e192b]/80 px-5 py-3.5 text-white shadow-xl backdrop-blur-md">
+        <div className="relative z-20 inline-flex w-fit min-w-[295px] items-center gap-3.5 rounded-2xl border border-white/20 bg-[#1e192b]/85 px-5 py-3.5 text-white shadow-xl backdrop-blur-md">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/25 text-violet-200">
             <Users className="h-5 w-5" />
           </span>
@@ -370,33 +409,6 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
         </div>
-
-        {/* Sweeping Asymmetric Organic Bézier Curve Divider */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 180 1000"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-y-0 -right-px z-20 h-full w-40 xl:w-52"
-        >
-          {/* Consistent-width lavender contour hugging the curve */}
-          <path
-            d="M14,0 C94,140 134,315 112,520 C90,720 38,880 0,1000 L180,1000 L180,0 Z"
-            fill="rgba(196, 181, 253, 0.82)"
-          />
-          {/* Crisp white asymmetric organic curve */}
-          <path
-            d="M36,0 C116,140 156,315 134,520 C112,720 60,880 18,1000 L180,1000 L180,0 Z"
-            fill="#ffffff"
-          />
-          <path
-            d="M36,0 C116,140 156,315 134,520 C112,720 60,880 18,1000"
-            fill="none"
-            stroke="#a78bfa"
-            strokeOpacity="0.45"
-            strokeWidth="1.5"
-            vectorEffect="non-scaling-stroke"
-          />
-        </svg>
       </aside>
 
       {/* Right Authentication Panel */}
