@@ -265,34 +265,14 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen bg-white lg:h-[100dvh] lg:overflow-hidden">
       {/* Left Light Editorial Showcase Panel */}
       <aside className="relative hidden lg:flex lg:w-[46%] xl:w-[48%] flex-col justify-between overflow-hidden bg-white p-10 xl:p-12 text-slate-900">
-        {/* Exact clipPath matching the right lavender curve to clip out the outer black margin */}
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-0 w-0"
-        >
-          <defs>
-            <clipPath id="signinBedroomClip" clipPathUnits="objectBoundingBox">
-              <path d="M 0,0 L 0.805,0 C 0.925,0.14 0.98,0.32 0.945,0.53 C 0.915,0.72 0.855,0.88 0.715,1 L 0,1 Z" />
-            </clipPath>
-          </defs>
-        </svg>
-
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            clipPath: 'url(#signinBedroomClip)',
-            WebkitClipPath: 'url(#signinBedroomClip)',
-          }}
-        >
-          <Image
-            src="/images/signin-bedroom.jpg"
-            alt="EliteStay sunlit lavender-accented bedroom"
-            fill
-            priority
-            sizes="48vw"
-            className="object-fill"
-          />
-        </div>
+        <Image
+          src="/images/signin-bedroom-clean.png"
+          alt="EliteStay sunlit lavender-accented bedroom"
+          fill
+          priority
+          sizes="48vw"
+          className="pointer-events-none object-fill"
+        />
 
         {/* Top Brand Lockup */}
         <div className="relative z-20">
